@@ -9,7 +9,7 @@ compatibility: Any AI coding agent (Antigravity, Claude Code, Copilot, Cursor, O
 
 Use when production is degraded, down, or exhibiting anomalous behavior.
 
-**Quick Start:** `/mega-mind execute incident-response` or `/incident`
+**Quick Start:** `/mega-mind execute incident-response`, or route a prompt such as `"production outage"` / `"incident-response"` (selects the Incident Response chain → `incident-commander`)
 
 ## Prerequisites
 

@@ -18,6 +18,7 @@ triggers:
   - "JSDoc"
   - "docstring"
   - "write docs"
+  - "/doc-writer"
 dependencies:
   - verification-loop: recommended
 ---
@@ -190,6 +191,27 @@ npx tsdoc-validator src/**/*.ts
 | Link Health | No broken internal or external links | Fix or remove broken links |
 | Coverage | All public APIs have docstrings | Add missing documentation |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per document |
+|---|---|---|
+| README generation | Sonnet | $0.10-$0.25 |
+| API documentation (per endpoint) | Sonnet | $0.05-$0.15 |
+| Inline JSDoc/docstring generation | Haiku | $0.01-$0.03 |
+| Architecture documentation | Opus | $0.20-$0.50 |
+| User guide / tutorial | Sonnet | $0.15-$0.40 |
+| Documentation review/audit | Haiku | $0.02-$0.05 |
+
+### Token Budget
+
+- **README (medium project):** ~1-3KB input, ~2-4KB output
+- **API reference (10 endpoints):** ~3-5KB input, ~4-8KB output
+- **Full documentation set:** ~10-20KB total output
+- **Expected context usage:** 3-8KB per documentation session
+- **When to context-optimize:** When generating multi-page documentation sets spanning 5+ files
+
 ## Examples
 
 ### Example 1: API Documentation
@@ -236,27 +258,6 @@ npx tsdoc-validator src/**/*.ts
 | Parameter names in docs don't match function signatures | Docs copied from draft signature that was later renamed | Diff documented param names against actual function signatures |
 | Docs generated from stale snapshot, diverged from live code | Generated docs last ran against old commit | Re-run doc generator against current HEAD; add to CI |
 | Missing required parameter documented as optional | Parameter made required during refactor but docs still show optional | Audit @param annotations for required fields |
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per document |
-|---|---|---|
-| README generation | Sonnet | $0.10-$0.25 |
-| API documentation (per endpoint) | Sonnet | $0.05-$0.15 |
-| Inline JSDoc/docstring generation | Haiku | $0.01-$0.03 |
-| Architecture documentation | Opus | $0.20-$0.50 |
-| User guide / tutorial | Sonnet | $0.15-$0.40 |
-| Documentation review/audit | Haiku | $0.02-$0.05 |
-
-### Token Budget
-
-- **README (medium project):** ~1-3KB input, ~2-4KB output
-- **API reference (10 endpoints):** ~3-5KB input, ~4-8KB output
-- **Full documentation set:** ~10-20KB total output
-- **Expected context usage:** 3-8KB per documentation session
-- **When to context-optimize:** When generating multi-page documentation sets spanning 5+ files
 
 ## References
 

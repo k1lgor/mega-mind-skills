@@ -1,4 +1,4 @@
-# Mega-Mind Skills System v1.1.0
+# Mega-Mind Skills System v1.2.0
 
 <p align="center">
   <img src="./docs/assets/mega-mind-hero.jpg" alt="Mega-Mind Skills System — a glowing circuit brain orchestrating a ring of skill nodes" width="800">
@@ -10,9 +10,13 @@ This is a comprehensive skill-based workflow system that combines the discipline
 
 **Compatible with:** Any AI coding agent (Antigravity · GitHub Copilot (VS Code) · Claude Code · Cursor · OpenCode · Codex · pi · and all tools supporting the [Agent Skills open standard](https://agentskills.io))
 
+**Documentation:** [Docs site](https://k1lgor.github.io/mega-mind-skills) · [Installation guide](./USAGE.md) · [Changelog](./CHANGELOG.md)
+
 ## Overview
 
-Mega-Mind v1.0 brings together **53 Gold Standard skills**, **11 agent personas**, and **9 workflows** organized across the full software development lifecycle — from planning through production operations. All skills meet the **[Gold Standard SKILL.md v2.0](./.agent/shared/GOLD-STANDARD-SKILL.md)** specification, verified machine-checkable in CI.
+Mega-Mind v1.2.0 brings together **53 Gold Standard skills**, **11 agent personas**, and **9 workflows** organized across the full software development lifecycle — from planning through production operations. All skills meet the **[Gold Standard SKILL.md v2.0](./.agent/shared/GOLD-STANDARD-SKILL.md)** specification, verified machine-checkable in CI.
+
+> **New in v1.2.0 (2026-12-18):** A new **documentation site** built on VitePress with a live **in-browser routing playground** — identical deterministic decisions to `mmo route`, no model call. Alongside it: all **11 workflow chains** are now signal-selectable (added `Skill Evolution` and `High-Complexity Multi-Agent`), singular named-test requests route (`write a unit test` → `test-genius`), `mmo init` creates non-existent nested target directories, `mmo doctor` verifies the installed manifest against the packaged one, and the validator now enforces the Gold Standard trigger mix (≥1 slash, ≥2 natural-language, ≥2 keywords — all 53 skills compliant). The test suite grew from 54 to **103 tests**. See [CHANGELOG.md](./CHANGELOG.md).
 
 > **New in v1.1.0 (2026-11-11):** The routing layer is now **executable and tested**. A deterministic router (`mega_mind/router.py`, exposed as **`mmo route "<request>"`**) applies the precedence rules the orchestrator only documented before — persona invocation, named test type over generic "write tests", debugging-first for unknown-cause failures, then longest phrase — with no model call. `tests/test_router.py` proves **78/78** curated phrases, **53/53** skills, **11/11** agents and the skill's own published examples route to their documented target *and layer*. Writing the tests exposed four real defects: whole-chain requests returned unrouted, all three of `mega-mind`'s published examples matched no routing data, the CLI crashed on non-UTF-8 consoles, and routes were not kind-checked. See [CHANGELOG.md](./CHANGELOG.md).
 
@@ -22,11 +26,11 @@ Three distinct version numbers are in play — don't conflate them:
 
 | Dimension | Version | Where it lives |
 | --- | --- | --- |
-| **Package release** | **1.1.0** | `pyproject.toml` / `mmo --version` — the pip package |
+| **Package release** | **1.2.0** | `pyproject.toml` / `mmo --version` — the pip package |
 | **Gold Standard spec** | **2.0** | `.agent/shared/GOLD-STANDARD-SKILL.md` — the SKILL.md template |
-| **Skill versions** | **2.0.0 / 2.0.1 / 2.0.2** (mega-mind: 2.1.5) | each skill's frontmatter `version:` — must equal its latest `## Changelog` row (validator-enforced) |
+| **Skill versions** | **2.0.0 / 2.0.1 / 2.0.2**, plus `skill-stocktake` **2.1.0** and `mega-mind` **2.1.5** | each skill's frontmatter `version:` — must equal its latest `## Changelog` row (validator-enforced) |
 
-Skills are at **Gold Standard v2.0** and each skill's frontmatter version matches its own changelog (`2.0.0`/`2.0.1`/`2.0.2`; mega-mind: `2.1.5`); the `mmo` package that ships them is at **1.1.0**.
+Skills are at **Gold Standard v2.0** and each skill's frontmatter version matches its own changelog (`2.0.0`/`2.0.1`/`2.0.2`, plus `skill-stocktake` `2.1.0` and `mega-mind` `2.1.5`); the `mmo` package that ships them is at **1.2.0**.
 
 ### The Mega-Mind Orchestrator
 
@@ -120,7 +124,7 @@ Deep-dive specialized personas for complex tasks. Invoked via routing matrix or 
 
 ## Executable Workflows (9)
 
-Pre-defined chains covering the full lifecycle:
+Pre-defined workflow prompts covering the full lifecycle:
 
 | Workflow              | Purpose                           |
 | --------------------- | --------------------------------- |
@@ -332,7 +336,15 @@ mega-mind-skills/
 ├── USAGE.md                     # Installation guide
 ├── CHANGELOG.md                 # Release history
 ├── pyproject.toml               # Python package config
+├── package.json                 # Docs site toolchain (VitePress, fonts, icons)
+├── package-lock.json            # Locked site dependencies
+├── docs-site/                   # VitePress docs source (landing, install, reference, changelog)
+│   ├── .vitepress/              # Site config, custom theme + landing components, browser router
+│   ├── scripts/                 # build-demo-data.mjs — snapshots routing data for the playground
+│   └── public/                  # favicon + logo (routing-demo.json is generated, gitignored)
+├── site/                        # Built VitePress HTML (gitignored, regenerated on deploy)
 ├── docs/
+│   ├── assets/                  # README hero image (mega-mind-hero.jpg)
 │   ├── plans/                   # Session task tracking (task.md)
 │   └── routing-tests.md         # Prompt-level routing regression fixture
 │
@@ -358,7 +370,7 @@ mega-mind-skills/
     ├── skills/                  # 53 SKILL.md files (one per skill)
     ├── shared/                  # DE-SLOPPIFY.md, RTK_GUIDE.md, VERIFICATION-GATE.md
     │
-    ├── workflows/               # 9 executable workflow chains
+├── workflows/               # 9 executable workflow prompts
     │   ├── brainstorm.md        # Structured exploration
     │   ├── write-plan.md        # Implementation planning
     │   ├── execute-plan.md      # Disciplined execution
@@ -403,9 +415,11 @@ deterministic answer — to dispatch automatically.
 
 ---
 
-## Workflows
+## Workflow Chains
 
-### Standard Development Chain (The Z-Pattern)
+The eleven canonical chains defined in `.agent/shared/routing.json` (the executable prompts under `.agent/workflows/` are the nine [workflows](#executable-workflows-9) built around them). Run `mmo route "<request>"` to see which chain a request selects; the generated reference table is in the docs site.
+
+### Feature Development (Z-Pattern)
 
 ```
 search-first → tech-lead → brainstorming → writing-plans → test-driven-development →
@@ -413,53 +427,71 @@ executing-plans → verification-loop → requesting-code-review →
 finishing-a-development-branch → continuous-learning-v2
 ```
 
-### High-Complexity Chain (Phase 3 Orchestration)
+### Bug Fix
 
 ```
-search-first → architect → multi-plan → [Approval] → multi-execute →
-verification-loop → security-reviewer → finishing-a-development-branch
+debugging → test-driven-development → verification-loop →
+finishing-a-development-branch → continuous-learning-v2
 ```
 
-### Autonomous Loop Chain
+### Incident Response
 
 ```
-writing-plans → autonomous-loops → [Loop Execution] → verification-loop →
-continuous-learning-v2
+incident-commander → debugging → test-driven-development →
+verification-loop → finishing-a-development-branch → continuous-learning-v2
 ```
 
-### Incident Response Chain
-
-```
-incident-commander → [Mitigation] → debugging → test-driven-development →
-verification-loop → finishing-a-development-branch
-```
-
-### Release Chain
+### Release
 
 ```
 release-manager → verification-loop → finishing-a-development-branch →
 observability-specialist → continuous-learning-v2
 ```
 
-### Bug Fix
+### Accessibility Audit
 
 ```
-debugging → test-driven-development →
-verification-loop → finishing-a-development-branch → continuous-learning-v2
-```
-
-### Accessibility Audit Chain
-
-```
-accessibility-auditor → [Fixes] → verification-loop → requesting-code-review →
+accessibility-auditor → verification-loop → requesting-code-review →
 finishing-a-development-branch
 ```
 
-### Adversarial Test Chain
+### Adversarial Test
 
 ```
-adversarial-tester → [Chaos/Fuzz] → debugging → executing-plans →
+adversarial-tester → debugging → executing-plans →
 verification-loop → finishing-a-development-branch
+```
+
+### New Project
+
+```
+search-first → tech-lead → writing-plans → infra-architect → docker-expert →
+k8s-orchestrator → ci-config-helper → observability-specialist → doc-writer
+```
+
+### Skill Evolution
+
+```
+continuous-learning-v2 → skill-generator → skill-stocktake
+```
+
+### Autoresearch / Self-Improvement
+
+```
+skill-stocktake → autoresearch-loop → eval-harness → continuous-learning-v2
+```
+
+### High-Complexity Multi-Agent
+
+```
+search-first → architect → multi-plan → multi-execute → verification-loop →
+security-reviewer → finishing-a-development-branch
+```
+
+### Autonomous Development
+
+```
+writing-plans → autonomous-loops → verification-loop → continuous-learning-v2
 ```
 
 ---
@@ -615,25 +647,46 @@ install, and the pytest suite under `tests/`).
 
 ---
 
+## Documentation Site
+
+The public site at https://k1lgor.github.io/mega-mind-skills is built with [VitePress](https://vitepress.dev/) from `docs-site/`. It includes a **live routing playground** that runs the same deterministic precedence as `mmo route` entirely in the browser — no model call, no network.
+
+- `docs-site/index.md` — landing page (hero, stat strip, live router playground, bento feature grid, catalog tables, quick start)
+- `docs-site/installation.md`, `docs-site/reference.md`, `docs-site/changelog.md` — docs pages
+- `docs-site/.vitepress/` — config, custom theme tokens/styles, landing components, and the browser router (`theme/lib/router-lite.mjs`, differentially tested against the Python router)
+- `docs-site/scripts/build-demo-data.mjs` — build-time snapshot of `routing.json` + `skills-manifest.json` for the playground (writes gitignored `docs-site/public/routing-demo.json`)
+
+Node.js 24+ and npm are required:
+
+```bash
+npm ci                # install the pinned site toolchain
+npm run docs:dev      # dev server with hot reload → http://localhost:5173/mega-mind-skills/
+npm run docs:build    # static build → site/ (deployed to GitHub Pages by deploy-site.yml)
+npm run docs:preview  # preview the production build
+```
+
+Run `uv run python scripts/render-skills.py` after changing skills or routing data so the generated catalog regions stay fresh; `npm run docs:build` fails only after that refresh.
+
+---
+
 ## Contributing
 
-To add new skills:
+To add a new skill:
 
-1. Create a new directory in `.agent/skills/`
-2. Add a `SKILL.md` file with proper frontmatter:
+1. Create `.agent/skills/<skill-name>/SKILL.md` conforming to the **[Gold Standard v2.0](./.agent/shared/GOLD-STANDARD-SKILL.md)** spec: frontmatter `name`, `version` (semver), `category`, `compatibility`, a 3-sentence `description` (WHAT / WHEN / DIFFERENTIATOR), `dependencies`, and a `triggers` mix of **at least 1 slash command, 2 natural-language phrases, and 2 keyword triggers**; body contains all 12 required sections (Identity, When to Use, When NOT to Use, Core Principles, Instructions, Blocking Violations, Verification, Performance & Cost, Examples, Anti-Patterns, References, Changelog).
+2. Add curated phrases for it in `.agent/shared/routing.json` — or list it under `routing_exempt` in the manifest only if it is reachable through unambiguous trigger fallback.
+3. Regenerate and validate:
 
-   ```markdown
-   ---
-   name: skill-name
-   description: What this skill does
-   triggers:
-     - "/trigger"
-     - "keyword"
-   ---
+   ```bash
+   uv run python scripts/build-manifest.py        # refresh .agent/shared/skills-manifest.json
+   uv run python scripts/render-skills.py         # refresh generated docs regions
+   uv run python scripts/validate-skill-system.py # 11 manifest-driven checks
+   uv run python scripts/sync-assets.py           # copy .agent/ → packaged assets (hash-verified)
+   uv run mmo check                               # maintainer gate incl. sandboxed platform installs
+   uv run pytest tests/ -q
    ```
 
-3. Include instructions and examples
-4. Run tests to verify
+4. For docs/site changes, use the [Documentation Site](#documentation-site) commands and run `npm run docs:build` before opening a PR.
 
 ---
 

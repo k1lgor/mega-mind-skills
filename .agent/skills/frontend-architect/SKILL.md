@@ -16,6 +16,8 @@ triggers:
   - "state management"
   - "component library"
   - "design frontend"
+  - "frontend"
+  - "react"
 dependencies:
   - ux-designer: recommended
   - code-polisher: optional

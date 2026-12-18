@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] — 2026-12-18
+
+### 🖥️ New VitePress site + live in-browser routing playground
+
+- **Replaced MkDocs Material with [VitePress](https://vitepress.dev/) 1.6.4** and a custom dark-first editorial theme in `docs-site/`: self-hosted Geist + Geist Mono, Phosphor icons, one chartreuse accent on obsidian neutrals, full dark/light palettes, local search, sidebar/outline, and docs-page restyling. `mkdocs.yml` removed; `site/` remains the Pages build output.
+- **New landing page** (`docs-site/index.md` + Vue components): hero with copyable `uvx mmo init`, terminal `mmo route` artifact, stat strip (53 skills / 11 personas / 9 workflows / 11 chains / 78 curated phrases), asymmetric bento feature grid, catalog tables (generated `category-table` region preserved), quick start, compatibility, release notes.
+- **Live routing playground** — `RoutePlayground.vue` + `theme/lib/router-lite.mjs` run the same deterministic precedence as `mmo route` entirely in the browser (no model call, no network). Build-time `docs-site/scripts/build-demo-data.mjs` snapshots `routing.json`, `skills-manifest.json` and agent names into `docs-site/public/routing-demo.json` (gitignored). Differentially tested against the Python router: **1,054/1,054 prompts matched exactly** (target, kind, layer, chain, deferred_to, reason).
+- **Site toolchain** pinned in `package.json` / `package-lock.json` (`docs:dev`, `docs:build`, `docs:preview`); local dev at `http://localhost:5173/mega-mind-skills/`, build → `site/`. `.gitignore` now covers `node_modules/`, `docs-site/.vitepress/{cache,dist}/`, `docs-site/public/routing-demo.json`, `.playwright-mcp/`.
+- **CI**: `validate.yml` and `deploy-site.yml` switched to Node 24 + `npm ci` + `npm run docs:build` (pinned Node setup, npm cache, expanded path triggers); deploy triggers include routing data and agent files.
+
+### 🔀 Routing
+
+- **All 11/11 chains are now signal-selectable**: `CHAIN_SIGNALS` gained `Skill Evolution` (`existing skill updates`, `evolve a skill`, …) and `High-Complexity Multi-Agent` (`multi-faceted`, `high complexity`, `multi perspective`, …) — previously only 9 of 11 could ever be chosen.
+- **Singular named-test requests route**: `"write a unit test"`, `"write an integration test"`, `"write an e2e test"`, `"e2e test the checkout"` now resolve to `test-genius` / `e2e-test-specialist` with `layer: test-type`; `write tests` still goes to `test-driven-development`.
+- **Project-local routing data is honoured**: `find_shared_dir()` walks up from cwd for `<layout>/shared/routing.json` (`.agent`, `.pi`, `.claude`, `.codex`, `.opencode`, `.github`) before falling back to packaged assets; the upward walk was previously dead in every install.
+- Unrouted `mmo route --json` now includes `reason`; unmatched-failure wording distinguishes reported root causes from unknown ones; `Decision.layer` / `None` docs aligned with actual behavior.
+
+### 🛡️ Installer, validator & tests
+
+- **`mmo init` creates non-existent nested target directories** for every platform flag (`--claude`/`--opencode`/`--codex`/`--pi` previously failed with `WinError 3`; `--copilot` only worked by accident).
+- **`verify_install` / `mmo doctor` no longer trusts the installed manifest**: it hashes the installed `<platform>/shared/skills-manifest.json` against the packaged manifest and reports `manifest mismatch` on tamper/staleness before checking skill hashes.
+- **Gold Standard trigger mix enforced**: `validate-skill-system.py` now requires ≥1 slash command, ≥2 natural-language phrases and ≥2 keyword triggers per skill; all 53 skills brought into compliance (41 frontmatters updated, closing 25 missing slash commands and 30 short keyword counts). `skill-stocktake` is now **2.1.0** with its changelog reordered and description reduced to 3 sentences.
+- Validator changelog rule now reads every row and errors when a lower row is newer than the top row; OK messages use dynamic counts; missing-git EOL check reports a WARNING (no silent OK).
+- `render-skills.py` errors on missing generated-region markers and unresolved routing targets (removed dead `REGION_RE`).
+- **Tests grew 54 → 103**: CLI `init`/`doctor`/`check --help`/`python -m mega_mind --version`, `_find_repo_root`/`_which`/`_ensure_utf8_streams`, project-local discovery across six layouts, singular named tests, all 11 chains selectable, tampered-manifest detection, nested non-existent target installs, plus `[tool.pytest.ini_options]` `pythonpath = ["src"]`.
+
+### 🐞 Corpus, docs & examples
+
+- `database-migrations` unbalanced code fence fixed (bash block was closed with two backticks, swallowing the rest of the file); 15 skills moved `## Performance & Cost` to the canonical position before Examples; 8 legacy `1.0.0 | —` changelog dates given ISO dates; 3 repo-root-relative links made relative; `multi-plan` dependency list corrected (agent persona removed from skill dependencies).
+- `mega-mind` examples and Workflow Chain Selection Guide reconciled with live routing (CLASSIFY rows, literal `mmo route` probes, Bug Fix chain's `continuous-learning-v2` step, `search-first` head); dead `/incident` and `/release` workflow commands replaced with real triggers; README lists all 11 canonical chains; docs-site index separates 9 workflows from 11 chains; version enumerations include `skill-stocktake` 2.1.0.
+- `docs/routing-tests.md` gains a "Not replayable" caveat for the 2026-10-14 manual runs; `docs-site/reference.md` intro clarifies which tables are generated; publish workflow hardened (confirm gate, tag shape and tag==pyproject version guard, corrected PyPI URL, permissions/concurrency); one-off `fix-*.py` scripts and `backup-task-state.sh` marked legacy/one-off.
+
 ## [1.1.0] — 2026-11-11
 
 ### ✅ Executable routing tests (replaces hand-scored fixtures)

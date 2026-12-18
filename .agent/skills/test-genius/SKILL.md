@@ -333,4 +333,4 @@ Status: PASS
 |---|---|---|
 | 2.0.1 | 2026-10-14 | Routing hygiene: removed "write tests" trigger (owned by test-driven-development per routing matrix); kept "unit tests", "test coverage", and framework-name triggers. |
 | 2.0.0 | 2026-07-09 | Full Gold Standard rewrite: added Core Principles, Workflow (Step 0-5), Blocking Violations, Verification with real commands, Performance & Cost, Examples, References, Changelog. Preserved all templates, anti-patterns, and failure modes. |
-| 1.0.0 | — | Initial version |
+| 1.0.0 | 2026-03-06 | Initial version |

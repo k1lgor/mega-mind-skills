@@ -7,6 +7,13 @@ line so no coding agent is excluded.
 The canonical line (from README.md):
   Any AI coding agent (Antigravity, Claude Code, Copilot, Cursor,
   OpenCode, Codex, pi, and all tools supporting the Agent Skills standard)
+
+NOTE: This is a ONE-OFF migration codemod. It is NOT part of CI and it
+rewrites files in place. After running it, refresh hashes and the packaged
+asset copy so the manifest/validator stay green:
+
+    python scripts/build-manifest.py
+    python scripts/sync-assets.py
 """
 
 import re
@@ -76,17 +83,17 @@ def fix_file(path, is_skill=True, is_agent=False, is_workflow=False):
 def main():
     fixed = []
 
-    # Skills (53 files)
+    # Skills (count is dynamic — do not hard-code)
     for f in sorted((AGENT_DIR / "skills").rglob("SKILL.md")):
         if fix_file(f, is_skill=True):
             fixed.append(f"s  {f.parent.name}")
 
-    # Agents (6 files)
+    # Agents (count is dynamic — do not hard-code)
     for f in sorted((AGENT_DIR / "agents").rglob("*.md")):
         if fix_file(f, is_agent=True):
             fixed.append(f"a  {f.parent.name}/{f.name}")
 
-    # Workflows (7 files)
+    # Workflows (count is dynamic — do not hard-code)
     for f in sorted((AGENT_DIR / "workflows").rglob("*.md")):
         if fix_file(f, is_workflow=True):
             fixed.append(f"w  {f.stem}")

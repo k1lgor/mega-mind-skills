@@ -18,6 +18,8 @@ triggers:
   - "debug skill"
   - "improve skill"
   - "evolve instincts"
+  - "template"
+  - "generate"
 dependencies:
   - continuous-learning-v2: recommended
   - skill-stocktake: recommended
@@ -390,7 +392,7 @@ Changes to make:
 
 ### External Standards
 - [Agent Skills Open Standard](https://agentskills.io) — The industry specification that SKILL.md files conform to
-- [Gold Standard SKILL.md Template v2.0](.agent/shared/GOLD-STANDARD-SKILL.md) — The template that every skill must meet or exceed
+- [Gold Standard SKILL.md Template v2.0](../../shared/GOLD-STANDARD-SKILL.md) — The template that every skill must meet or exceed
 - [Semantic Versioning](https://semver.org/) — Version numbering for skills (MAJOR.MINOR.PATCH)
 
 ### Related Skills

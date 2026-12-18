@@ -17,6 +17,9 @@ triggers:
   - "reduce api costs"
   - "haiku vs sonnet vs opus"
   - "token budget"
+  - "/cost-aware-llm-pipeline"
+  - "cost"
+  - "budget"
 dependencies:
   - ml-engineer: recommended
   - search-vector-architect: recommended

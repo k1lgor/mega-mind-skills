@@ -16,6 +16,9 @@ triggers:
   - "compact output"
   - "cli optimization"
   - "rtk gain"
+  - "/rtk"
+  - "cli"
+  - "compact"
 dependencies:
   - verification-loop: recommended
   - executing-plans: recommended
@@ -145,6 +148,26 @@ rtk git log --oneline -5
 | Fallback | Raw commands work when RTK unavailable | Ensure no hard dependency on RTK |
 | Output Quality | Compressed output contains needed fields | Use raw command for missing details |
 
+## Performance & Cost
+
+### Savings by Command Type
+
+| Command | Raw Tokens | RTK Tokens | Savings |
+|---|---|---|---|
+| `git log -50` | ~3,500 | ~500 | 85% |
+| `cargo test` | ~8,000 | ~800 | 90% |
+| `npm test` | ~5,000 | ~500 | 90% |
+| `pytest` | ~6,000 | ~600 | 90% |
+| `go test ./...` | ~4,000 | ~600 | 85% |
+| `ls -la` (large dir) | ~500 | ~150 | 70% |
+
+### Installation Cost
+
+- **Binary size:** ~5MB on disk
+- **Install time:** <10 seconds via cargo install or prebuilt binary
+- **CPU overhead:** <2ms per wrapped command
+- **Expected context usage:** negligible (~200 bytes for `rtk gain` check)
+
 ## Examples
 
 ### Example 1: Git Log Optimization
@@ -177,26 +200,6 @@ rtk git log --oneline -5
 - Never fail or stall when RTK is not installed because RTK is an optional optimization, not a hard dependency; check availability with `rtk --version` and fall back gracefully to raw commands.
 - Never use RTK on commands producing less than ~200 tokens of output because the RTK wrapper overhead exceeds the savings, and the raw output fits trivially in context.
 - Never skip running `rtk gain` periodically to verify savings because without measurement you cannot confirm RTK is active, correctly configured, and actually filtering output.
-
-## Performance & Cost
-
-### Savings by Command Type
-
-| Command | Raw Tokens | RTK Tokens | Savings |
-|---|---|---|---|
-| `git log -50` | ~3,500 | ~500 | 85% |
-| `cargo test` | ~8,000 | ~800 | 90% |
-| `npm test` | ~5,000 | ~500 | 90% |
-| `pytest` | ~6,000 | ~600 | 90% |
-| `go test ./...` | ~4,000 | ~600 | 85% |
-| `ls -la` (large dir) | ~500 | ~150 | 70% |
-
-### Installation Cost
-
-- **Binary size:** ~5MB on disk
-- **Install time:** <10 seconds via cargo install or prebuilt binary
-- **CPU overhead:** <2ms per wrapped command
-- **Expected context usage:** negligible (~200 bytes for `rtk gain` check)
 
 ## References
 

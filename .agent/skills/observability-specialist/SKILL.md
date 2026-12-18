@@ -420,4 +420,4 @@ We found customer email addresses in our production logs — audit and fix
 | Version | Date | Changes |
 |---|---|---|
 | 2.0.0 | 2026-07-09 | Full Gold Standard rewrite: added Identity (role/mission/quality bar/differentiator), Core Principles table with enforcement, Workflow with Step 0-5, Blocking Violations table, Verification with quality gates and commands, Performance & Cost, Examples, References, Changelog. Preserved all logging/metrics/tracing/alerting code, dashboard templates, anti-patterns, and failure modes from v1. |
-| 1.0.0 | — | Initial version |
+| 1.0.0 | 2026-03-06 | Initial version |

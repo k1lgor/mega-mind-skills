@@ -18,6 +18,8 @@ triggers:
   - "parallel work"
   - "multi-branch workflow"
   - "work with git"
+  - "worktrees"
+  - "git"
 dependencies:
   - finishing-a-development-branch: recommended
   - receiving-code-review: optional

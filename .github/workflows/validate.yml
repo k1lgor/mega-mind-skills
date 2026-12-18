@@ -10,12 +10,24 @@ on:
       - "tests/**"
       - "README.md"
       - "USAGE.md"
-      - "mkdocs.yml"
+      - "CHANGELOG.md"
+      - "docs/**"
       - "docs-site/**"
+      - "package.json"
+      - "package-lock.json"
       - "pyproject.toml"
+      - "uv.lock"
       - ".gitattributes"
+      - ".github/workflows/**"
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
@@ -40,6 +52,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
       - name: Install project with dev group
         run: uv sync --group dev
 
@@ -54,6 +73,12 @@ jobs:
 
       - name: Check .agent/ and assets/ are in sync
         run: uv run python scripts/sync-assets.py --check
+
+      - name: Install docs site dependencies
+        run: npm ci
+
+      - name: Verify docs build (VitePress)
+        run: npm run docs:build
 
       - name: End-to-end check (all platform installs in a sandbox)
         run: uv run mmo check

@@ -20,6 +20,7 @@ triggers:
   - "supply chain security"
   - "threat model"
   - "STRIDE"
+  - "/security-reviewer"
 dependencies:
   - verification-loop: recommended
   - cost-aware-llm-pipeline: optional

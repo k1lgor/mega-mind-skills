@@ -22,6 +22,8 @@ triggers:
   - "strangler fig"
   - "codemod"
   - "monorepo migration"
+  - "upgrade"
+  - "codemods"
 dependencies:
   - code-polisher: optional
   - python-patterns: optional

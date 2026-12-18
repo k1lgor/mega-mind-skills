@@ -16,6 +16,7 @@ triggers:
   - "design tokens"
   - "interaction design"
   - "improve UX"
+  - "/ux-designer"
 dependencies:
   - product-manager: recommended
   - frontend-architect: recommended
@@ -154,6 +155,28 @@ npx lighthouse http://localhost:3000 --accessibility
 | Touch Targets | All interactive elements >= 44x44px at 320px | Expand undersized targets |
 | State Coverage | Loading, empty, error, success states exist for every component | Add missing states before shipping |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per session |
+|---|---|---|
+| User flow mapping | Sonnet | $0.10-$0.25 |
+| Design token definition | Sonnet | $0.10-$0.20 |
+| Component state design | Sonnet | $0.15-$0.30 |
+| Accessibility audit (WCAG review) | Haiku | $0.02-$0.05 |
+| Design system documentation | Sonnet | $0.15-$0.40 |
+| Interaction pattern review | Sonnet | $0.10-$0.25 |
+
+### Token Budget
+
+- **Design system token set:** ~1-2KB output (CSS custom properties)
+- **User flow diagram (text):** ~500-1500 tokens per flow
+- **Full design system documentation:** ~5-10KB
+- **Accessibility audit report:** ~2-4KB
+- **Expected context usage:** 3-6KB per UX design session
+- **When to context-optimize:** When documenting 20+ component states or auditing full design systems
+
 ## Examples
 
 ### Example 1: Design System Setup
@@ -202,28 +225,6 @@ npx lighthouse http://localhost:3000 --accessibility
 | Accessibility review skipped, component ships with 0 ARIA labels | Deadline pressure; no automated a11y check in CI | Run axe-core in CI as blocking step |
 | User flow designed without edge case coverage | Happy-path flow designed first; edge states as afterthoughts | For every flow, design empty/error/loading states before flow is complete |
 | Interactive affordance missing on mobile touch target (<44px) | Component designed at desktop scale only | Measure all interactive elements at 320px viewport; expand undersized targets |
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per session |
-|---|---|---|
-| User flow mapping | Sonnet | $0.10-$0.25 |
-| Design token definition | Sonnet | $0.10-$0.20 |
-| Component state design | Sonnet | $0.15-$0.30 |
-| Accessibility audit (WCAG review) | Haiku | $0.02-$0.05 |
-| Design system documentation | Sonnet | $0.15-$0.40 |
-| Interaction pattern review | Sonnet | $0.10-$0.25 |
-
-### Token Budget
-
-- **Design system token set:** ~1-2KB output (CSS custom properties)
-- **User flow diagram (text):** ~500-1500 tokens per flow
-- **Full design system documentation:** ~5-10KB
-- **Accessibility audit report:** ~2-4KB
-- **Expected context usage:** 3-6KB per UX design session
-- **When to context-optimize:** When documenting 20+ component states or auditing full design systems
 
 ## References
 

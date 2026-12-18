@@ -102,7 +102,10 @@
         "agentic pipeline",
         "Ralphinho",
         "DAG orchestration",
-        "autonomous pipeline"
+        "autonomous pipeline",
+        "/autonomous-loops",
+        "DAG",
+        "loops"
       ],
       "dependencies": [
         "verification-loop: recommended",
@@ -110,8 +113,8 @@
         "content-hash-cache-pattern: optional",
         "cost-aware-llm-pipeline: recommended"
       ],
-      "sha256": "4b47ce923d1b732e061c12197f6f036c1947ffaf2e6741baf04d00d0ccb0f14e",
-      "line_count": 222,
+      "sha256": "ff54a17304660712a39d2e3a10300292f6ab8ef2d5516f1cca706162d2100906",
+      "line_count": 225,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -144,15 +147,18 @@
         "eval and improve",
         "skill regression",
         "improve the skill system",
-        "Karpathy autoresearch"
+        "Karpathy autoresearch",
+        "/autoresearch-loop",
+        "evals",
+        "karpathy"
       ],
       "dependencies": [
         "continuous-learning-v2: recommended",
         "skill-stocktake: recommended",
         "skill-generator: recommended"
       ],
-      "sha256": "099c81d20f4cecf9623fd2c32f5bb4c8f0d0072c904dbb5a2e21367d5872dac3",
-      "line_count": 181,
+      "sha256": "88ce12f653e85cb4fe4d1552ac6b08b072fc5dc5e1c0e59214720465a9cb3750",
+      "line_count": 184,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -233,7 +239,9 @@
         "design a solution",
         "explore options",
         "weigh pros and cons",
-        "compare solutions"
+        "compare solutions",
+        "ideate",
+        "tradeoffs"
       ],
       "dependencies": [
         "search-first: required",
@@ -241,8 +249,8 @@
         "cost-aware-llm-pipeline: optional",
         "context-mode: optional"
       ],
-      "sha256": "0343220f48599c1b45172ab78f55ffe21051f2adaead5722375b8eb7fbe64866",
-      "line_count": 348,
+      "sha256": "47116822db1980d686827c07afc4fa83c07fc59189584f27041bd0fe90d21853",
+      "line_count": 350,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -286,7 +294,7 @@
         "context-mode: optional",
         "rtk: optional"
       ],
-      "sha256": "3e91e578e4c332a4ad0d568b3b08734863eabb7ed8e0d8fe50b65448fc87e7c8",
+      "sha256": "5d6ef621e44a97c72aa784012f3efcb446c273c2c56eb81fbdc446150a71fe84",
       "line_count": 361,
       "sections": {
         "Identity": true,
@@ -318,15 +326,17 @@
         "optimize this",
         "clean code",
         "reduce complexity",
-        "refactor code"
+        "refactor code",
+        "refactor",
+        "cleanup"
       ],
       "dependencies": [
         "legacy-archaeologist: recommended",
         "test-genius: recommended",
         "plankton-code-quality: recommended"
       ],
-      "sha256": "ab5ea2fcafaafd7f6d1bcae37bf8309c6711e85892a51d1867d200389283b350",
-      "line_count": 353,
+      "sha256": "d088ef4462fc88a0c5a517ad49ca2832e2fd22457b7aea390a27840c6cd7e01c",
+      "line_count": 355,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -357,13 +367,16 @@
         "cached extraction",
         "redundant processing",
         "deduplicate processing",
-        "cache invalidation"
+        "cache invalidation",
+        "/content-hash-cache-pattern",
+        "cache",
+        "sha256"
       ],
       "dependencies": [
         "context-optimizer: recommended"
       ],
-      "sha256": "391787492e8405e5904c1b5b7e5dba3c7dc6da4a624381828dc54867b244427a",
-      "line_count": 211,
+      "sha256": "c5d84547ca99a9e75056f696e66ce99f5df7d947e1e4d4d9da60adde5a8e130f",
+      "line_count": 214,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -406,15 +419,16 @@
         "context overflow",
         "long session",
         "switch task phase",
-        "context management"
+        "context management",
+        "/context-optimizer"
       ],
       "dependencies": [
         "rtk: recommended",
         "iterative-retrieval: recommended",
         "verification-loop: recommended"
       ],
-      "sha256": "829ba66cf8e7bffd5d9876e18fdc99de0ba8ce750955ab94978a34934e3855d9",
-      "line_count": 233,
+      "sha256": "4343e2ccf8246b64264debb88b07408fd9e894263067ccb8498e759be1a65db7",
+      "line_count": 234,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -446,15 +460,18 @@
         "evolve my skills",
         "what have you learned",
         "capture learning",
-        "end of session"
+        "end of session",
+        "/continuous-learning-v2",
+        "learning",
+        "instincts"
       ],
       "dependencies": [
         "skill-stocktake: recommended",
         "autoresearch-loop: recommended",
         "skill-generator: recommended"
       ],
-      "sha256": "0a1bf51000560b9334e79f14f64606f514d8cca75fd364691b4229ff2fa2918b",
-      "line_count": 234,
+      "sha256": "5c3ab249808256f2bddc036e42f7cee1a583e0542b7db29af2f22fe0a664d1e1",
+      "line_count": 237,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -486,15 +503,18 @@
         "which model should I use",
         "reduce api costs",
         "haiku vs sonnet vs opus",
-        "token budget"
+        "token budget",
+        "/cost-aware-llm-pipeline",
+        "cost",
+        "budget"
       ],
       "dependencies": [
         "ml-engineer: recommended",
         "search-vector-architect: recommended",
         "rtk: optional"
       ],
-      "sha256": "24f472a894c759b739f79537a85cb3aa620887391a3d66839d1655a4d8091b10",
-      "line_count": 446,
+      "sha256": "0f21188b0a4604bd1855c25045452256362d3148e27b9cbfdb2566688e059387",
+      "line_count": 449,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -532,7 +552,8 @@
         "dbt model",
         "insight",
         "metric",
-        "analyze data"
+        "analyze data",
+        "/data-analyst"
       ],
       "dependencies": [
         "data-engineer: required",
@@ -540,8 +561,8 @@
         "doc-writer: recommended",
         "observability-specialist: optional"
       ],
-      "sha256": "7b0ccea1c2a003423dfbde98288b07caf2aaf73467094b8481a201a3fb606096",
-      "line_count": 582,
+      "sha256": "f7d27cc54d9c1e608aef80a3df12f8d1d60ef97dc4a55e7243d10fccac0d8c96",
+      "line_count": 583,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -581,7 +602,8 @@
         "pipeline observability",
         "idempotent pipeline",
         "design database",
-        "build data pipeline"
+        "build data pipeline",
+        "/data-engineer"
       ],
       "dependencies": [
         "data-analyst: recommended",
@@ -590,8 +612,8 @@
         "observability-specialist: recommended",
         "infra-architect: optional"
       ],
-      "sha256": "33bce4ec1b890091ec10e304f0245395f1f3657fd299b84d5b8f2bbd34c91ee4",
-      "line_count": 585,
+      "sha256": "a24d6bf3504858e862ede856fd2522f240a9cc2ccc3eb58984888426605f2204",
+      "line_count": 586,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -625,15 +647,18 @@
         "rename column",
         "prisma migrate",
         "drizzle migration",
-        "migrate database"
+        "migrate database",
+        "/database-migrations",
+        "prisma",
+        "drizzle"
       ],
       "dependencies": [
         "data-engineer: optional",
         "verification-loop: recommended",
         "observability-specialist: optional"
       ],
-      "sha256": "fc0f71347977533f86aed4f655c4fde1009828a5766e44b50ac5e5e236082995",
-      "line_count": 510,
+      "sha256": "d8a4257c6991c89efff9531226bae7568d2c9b3597fbe43b9fae76172258af1e",
+      "line_count": 513,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -667,7 +692,9 @@
         "something is wrong",
         "investigate this error",
         "why is this not working",
-        "fix bug"
+        "fix bug",
+        "debug",
+        "bug"
       ],
       "dependencies": [
         "test-genius: required",
@@ -677,8 +704,8 @@
         "context-mode: optional",
         "rtk: optional"
       ],
-      "sha256": "7547578702e93534db16035e344c34390256865fe8c1e74611a0d6e1d1e002a7",
-      "line_count": 429,
+      "sha256": "8f79097391521b78d74da939eae09fec46753d5451aa91f164e7e6b6a9d542d0",
+      "line_count": 431,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -711,13 +738,14 @@
         "architecture documentation",
         "JSDoc",
         "docstring",
-        "write docs"
+        "write docs",
+        "/doc-writer"
       ],
       "dependencies": [
         "verification-loop: recommended"
       ],
-      "sha256": "19d1882fb41f651f840101c57538dfd7d318bc28d917d2d62980ed24afc5b042",
-      "line_count": 282,
+      "sha256": "0face357362740b778b994c015c86fdc36567c23164c026ab87821397ae5dd85",
+      "line_count": 283,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -765,7 +793,7 @@
         "context-mode: optional",
         "rtk: optional"
       ],
-      "sha256": "57f075326eb455ae47a6bca027f50189041641d9242a7e4bc41302f0748c487a",
+      "sha256": "9b18583e518abf0f5723718515c3aa0a7c0befcb1abf7cf70a465b13fc08d8d4",
       "line_count": 356,
       "sections": {
         "Identity": true,
@@ -808,7 +836,7 @@
         "context-mode: optional",
         "rtk: optional"
       ],
-      "sha256": "a400c8e0c7ee5c13bb8f34d097a1315f6a6e7b61bd1b4e21ebed60edc28ae6a0",
+      "sha256": "bf8d487a149d9a9d03a715a14d245538c757c246779a9241db8f4cf6e70fa647",
       "line_count": 306,
       "sections": {
         "Identity": true,
@@ -853,7 +881,7 @@
         "context-mode: optional",
         "rtk: optional"
       ],
-      "sha256": "ef349f987c66fa18f6dc1b57b61575effbf9fa38d4f96890e49897dde330062f",
+      "sha256": "e8d127fd604e7a5b91109e0f1f36620b0a550b5946feecd99837475e817128e8",
       "line_count": 383,
       "sections": {
         "Identity": true,
@@ -893,7 +921,9 @@
         "review gate",
         "resuming interrupted task",
         "task blocked by",
-        "implement feature"
+        "implement feature",
+        "execute",
+        "steps"
       ],
       "dependencies": [
         "writing-plans: required",
@@ -903,8 +933,8 @@
         "debugging: optional",
         "cost-aware-llm-pipeline: optional"
       ],
-      "sha256": "c7f04774cb5ade4768ee3199c9ff47cfa6ac4a5ede451cd471589830338d7cb7",
-      "line_count": 449,
+      "sha256": "59d8c52439727fc77e3323a8e4fd288ce4bdc9e20c7b66f9f415f7047996b825",
+      "line_count": 451,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -936,7 +966,9 @@
         "ship this",
         "deploy branch",
         "close branch",
-        "finish branch"
+        "finish branch",
+        "merge",
+        "ship"
       ],
       "dependencies": [
         "requesting-code-review: required",
@@ -945,8 +977,8 @@
         "continuous-learning-v2: recommended",
         "rtk: recommended"
       ],
-      "sha256": "4dc65de0370d526898ba949b9fe00a2ced7b064880cda2f469ad3ce9e0ede9c2",
-      "line_count": 438,
+      "sha256": "088e2954cd627790fb72011d72b6fb1083d8d4a3e738dfcaa255dfb756d95369",
+      "line_count": 440,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -977,7 +1009,9 @@
         "responsive design",
         "state management",
         "component library",
-        "design frontend"
+        "design frontend",
+        "frontend",
+        "react"
       ],
       "dependencies": [
         "ux-designer: recommended",
@@ -985,8 +1019,8 @@
         "test-genius: optional",
         "performance-profiler: optional"
       ],
-      "sha256": "2d3f31f9668de82c250e8262df0eb294a6b6843a236a3741fdabe80d7ad8a38e",
-      "line_count": 520,
+      "sha256": "9af94749924c7f940c7e449cf457e85526b27dfd5fd8b89c5d69777e4f2ca830",
+      "line_count": 522,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1060,15 +1094,18 @@
         "agent orchestration",
         "context refinement",
         "retrieval loop",
-        "focused context"
+        "focused context",
+        "/iterative-retrieval",
+        "subagent",
+        "refinement"
       ],
       "dependencies": [
         "search-vector-architect: recommended",
         "context-optimizer: recommended",
         "content-hash-cache-pattern: optional"
       ],
-      "sha256": "98d504bf79ddad45ef7342d1cf998069669131334207944b8f3a24043665e99d",
-      "line_count": 203,
+      "sha256": "bc1e3c7f20d6d3cd5bdd4ff01218dcd1d032e806ed95575eb331f14e73acf460",
+      "line_count": 206,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1117,7 +1154,7 @@
         "context-mode: optional",
         "rtk: optional"
       ],
-      "sha256": "5b7736820b364f7ec1fec6c3ba05d223f91738d375c6e426159a6c203050d667",
+      "sha256": "6046d8cd3cdcffc476945fc509f9f4761665bc96f0982cf843e28c87ef8a0f12",
       "line_count": 386,
       "sections": {
         "Identity": true,
@@ -1150,7 +1187,9 @@
         "legacy modernisation",
         "old codebase",
         "reverse engineer",
-        "work with legacy"
+        "work with legacy",
+        "legacy",
+        "codebase"
       ],
       "dependencies": [
         "code-polisher: optional",
@@ -1158,8 +1197,8 @@
         "migration-upgrader: optional",
         "python-patterns: optional"
       ],
-      "sha256": "97dd90c1075be044e66fc57997276eaf4da4ab86450459b86bc4a2d074f421ba",
-      "line_count": 368,
+      "sha256": "d9d30c0535f7be97e9be3fad65e67dc827d5301962367ea8ab94d61fbf4b0f15",
+      "line_count": 370,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1207,8 +1246,8 @@
         "context-mode: recommended",
         "rtk: optional"
       ],
-      "sha256": "8f64984be3cf8b1cf2cada4745440137f9afbc6e133c2eff49feee72f7e4d332",
-      "line_count": 677,
+      "sha256": "f0a86d81159a799f627296ef9fe5fb957bd27d1c7e6e12586d7a8cd2fbeb4f0c",
+      "line_count": 680,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1245,7 +1284,9 @@
         "rest to graphql",
         "strangler fig",
         "codemod",
-        "monorepo migration"
+        "monorepo migration",
+        "upgrade",
+        "codemods"
       ],
       "dependencies": [
         "code-polisher: optional",
@@ -1255,8 +1296,8 @@
         "finishing-a-development-branch: optional",
         "security-reviewer: recommended"
       ],
-      "sha256": "5ef281aca897d468f34dd22dd3f74517d6b2aa63998e3e9fc826dabcd84ac8af",
-      "line_count": 418,
+      "sha256": "62d8d018bdfe1226ef25e7982471f0db52a879bc5572f9804ce7cabe637fb3ef",
+      "line_count": 420,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1292,7 +1333,10 @@
         "hyperparameter tuning",
         "data drift",
         "model evaluation",
-        "train model"
+        "train model",
+        "/ml-engineer",
+        "inference",
+        "training"
       ],
       "dependencies": [
         "data-engineer: recommended",
@@ -1301,8 +1345,8 @@
         "observability-specialist: recommended",
         "test-driven-development: recommended"
       ],
-      "sha256": "2c0e3a9c490e522621c843bdb9def492a5f74674c0f0ee1aee078cf5f3dd8785",
-      "line_count": 652,
+      "sha256": "b667ffa8428e2b8251ac2f16a71cd73b30adf99de991fa7f7b9da649f49ad4bd",
+      "line_count": 655,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1374,7 +1418,10 @@
         "multi-agent audit",
         "execute multi-plan",
         "high-complexity implementation",
-        "multi-agent execution"
+        "multi-agent execution",
+        "/multi-execute",
+        "prototype",
+        "collaboration"
       ],
       "dependencies": [
         "multi-plan: required",
@@ -1382,8 +1429,8 @@
         "security-reviewer: recommended",
         "finishing-a-development-branch: recommended"
       ],
-      "sha256": "e9367dd8f120329d835494c416d5a309682a94baaed596b23736ba4ff939aad1",
-      "line_count": 184,
+      "sha256": "0d9c7bfaa6b81579f20a9168a79865b6e165ae369df2f0aa3e076d447ccbeb6a",
+      "line_count": 187,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1416,16 +1463,18 @@
         "multi-perspective analysis",
         "plan synthesis",
         "plan comprehensive",
-        "multi-agent planning"
+        "multi-agent planning",
+        "/multi-plan",
+        "synthesis",
+        "perspectives"
       ],
       "dependencies": [
         "search-first: required",
-        "architect: recommended",
         "multi-execute: required",
         "writing-plans: optional"
       ],
-      "sha256": "7a90b31d51be03c855c2132387cb9c6f9c30733e3ed434b254c7cf5e44bf14b6",
-      "line_count": 184,
+      "sha256": "ef5e7d7dc73e8b5d22e4d20fa712a5c03f5bf1042cf310478819a655987ac9ec",
+      "line_count": 186,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1469,7 +1518,7 @@
         "context-mode: optional",
         "rtk: optional"
       ],
-      "sha256": "69198932796cc7e8e0d097dc1a6a16f4f2cc922d35bb81f9665e776824a92b5f",
+      "sha256": "bb38fb74a0128696830a6f468794f6c64dace8d756611d472964a90cc2cbd4dc",
       "line_count": 424,
       "sections": {
         "Identity": true,
@@ -1503,15 +1552,16 @@
         "flame graph",
         "Lighthouse",
         "bundle size",
-        "N+1 query"
+        "N+1 query",
+        "/performance-profiler"
       ],
       "dependencies": [
         "verification-loop: recommended",
         "rtk: optional",
         "context-optimizer: recommended"
       ],
-      "sha256": "757f8b504cd4cfe00c7105bd06670894bb22967bd162924de0eab6a222b88b8b",
-      "line_count": 319,
+      "sha256": "433d72db956d7ed5959bcd10e4c16fb92363321a34fb7faa805a456042b0236e",
+      "line_count": 320,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1544,15 +1594,16 @@
         "hook architecture",
         "linting hooks",
         "violation budget",
-        "pre-commit quality"
+        "pre-commit quality",
+        "/plankton-code-quality"
       ],
       "dependencies": [
         "verification-loop: recommended",
         "code-polisher: recommended",
         "test-driven-development: recommended"
       ],
-      "sha256": "9bbb6b5376766a50cca1104f8e1150acdeca558fefbd9abe25cab086903dc6be",
-      "line_count": 194,
+      "sha256": "b570772aba74b47fdefeb83d1cd3247c2183df50aec0f5cd1e23d8fb86863562",
+      "line_count": 195,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1586,15 +1637,16 @@
         "acceptance criteria",
         "RICE scoring",
         "MVP definition",
-        "plan feature"
+        "plan feature",
+        "/product-manager"
       ],
       "dependencies": [
         "tech-lead: recommended",
         "writing-plans: recommended",
         "verification-loop: recommended"
       ],
-      "sha256": "7423eeba84f08d7f0bd4d46feed78bfe39477fb337d615fb25a8305ad3089515",
-      "line_count": 228,
+      "sha256": "32be4615b6dc33d73eda7d9e7ca88386c423a672f8837a6c3e64106ff81aa18a",
+      "line_count": 229,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1675,15 +1727,17 @@
         "review feedback received",
         "address PR comments",
         "respond to reviewer",
-        "handle review feedback"
+        "handle review feedback",
+        "feedback",
+        "reviewer"
       ],
       "dependencies": [
         "requesting-code-review: required",
         "finishing-a-development-branch: required",
         "test-driven-development: optional"
       ],
-      "sha256": "eef9178aa26045ccdcbbcff3eaccd4fb601a1e94b4e618ec326a42b991abd81f",
-      "line_count": 340,
+      "sha256": "48c169676e36f4b67ae99f908f6c0ec49bc4bfb065320dfe316acff70eee1ba7",
+      "line_count": 342,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1714,14 +1768,17 @@
         "confidence scoring",
         "extraction pipeline",
         "regex extraction",
-        "LLM extraction"
+        "LLM extraction",
+        "/regex-vs-llm-structured-text",
+        "regex",
+        "parsing"
       ],
       "dependencies": [
         "cost-aware-llm-pipeline: recommended",
         "verification-loop: optional"
       ],
-      "sha256": "27ec555897f888392534bf548308ecad104974370fb9750382f8cc45cf3a3b92",
-      "line_count": 303,
+      "sha256": "f6598fb31d803d62c57494b47676f081b5bd363ef1c5ea8da76eea93520027fc",
+      "line_count": 306,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1753,7 +1810,9 @@
         "request review",
         "PR review",
         "create PR",
-        "pull request"
+        "pull request",
+        "pr",
+        "review"
       ],
       "dependencies": [
         "test-driven-development: optional",
@@ -1761,8 +1820,8 @@
         "finishing-a-development-branch: required",
         "security-reviewer: optional"
       ],
-      "sha256": "fde8be8523a1f42498766a7ad18d78b93e598cdfb48fd83372b7120774aff591",
-      "line_count": 373,
+      "sha256": "244552e3845dcbf56a6a45a00adeb8dc857c0f6ad1f51fa61e6da4130a76e825",
+      "line_count": 375,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1793,15 +1852,18 @@
         "reduce tokens",
         "compact output",
         "cli optimization",
-        "rtk gain"
+        "rtk gain",
+        "/rtk",
+        "cli",
+        "compact"
       ],
       "dependencies": [
         "verification-loop: recommended",
         "executing-plans: recommended",
         "context-optimizer: recommended"
       ],
-      "sha256": "fed7a5c87f37c7639c5413ea639f65413557c55a387fa7ee56609589f18b47f5",
-      "line_count": 221,
+      "sha256": "57546d0b72bdb7dfd1ae7adbccd524b1ab56d2f58f8e7c87592ffc5887256157",
+      "line_count": 224,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1834,15 +1896,18 @@
         "is there a package",
         "prior art",
         "dependency decision",
-        "search for library"
+        "search for library",
+        "/search-first",
+        "research",
+        "library"
       ],
       "dependencies": [
         "mega-mind: recommended",
         "brainstorming: recommended",
         "tech-lead: recommended"
       ],
-      "sha256": "ccc198dacda96fd5c502096235cc16055d55f4b4c6ee2183c19f1533447d21b3",
-      "line_count": 252,
+      "sha256": "f996b1dc4e1c483fb7a48da46ecfdeefeed65fae33c0a5c2498f4bcb3761c59e",
+      "line_count": 255,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1882,7 +1947,8 @@
         "Pinecone",
         "Weaviate",
         "pgvector",
-        "RAG system"
+        "RAG system",
+        "/search-vector-architect"
       ],
       "dependencies": [
         "data-engineer: recommended",
@@ -1892,8 +1958,8 @@
         "backend-architect: optional",
         "observability-specialist: optional"
       ],
-      "sha256": "076c6ec42027696fe7938d12a8c320ec881a1a8d211c998dc19b84932eea3970",
-      "line_count": 659,
+      "sha256": "3cbf119ae0b88743908c1f554c1481fbcf2b06d1633e0f70e8fc0d745f0cfb3e",
+      "line_count": 660,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1928,15 +1994,16 @@
         "authentication review",
         "supply chain security",
         "threat model",
-        "STRIDE"
+        "STRIDE",
+        "/security-reviewer"
       ],
       "dependencies": [
         "verification-loop: recommended",
         "cost-aware-llm-pipeline: optional",
         "mega-mind: optional"
       ],
-      "sha256": "e464343505fab4accabb0dbe52fecf72b3768072b6d1a08b306beac34eb14a32",
-      "line_count": 452,
+      "sha256": "1400af9727bbab20bfdbc5a5a310b83e8f92556cc316027473003e47aebf473c",
+      "line_count": 453,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -1969,7 +2036,9 @@
         "skill template",
         "debug skill",
         "improve skill",
-        "evolve instincts"
+        "evolve instincts",
+        "template",
+        "generate"
       ],
       "dependencies": [
         "continuous-learning-v2: recommended",
@@ -1978,8 +2047,8 @@
         "search-first: recommended",
         "context-mode: optional"
       ],
-      "sha256": "7b9ecfa1197a9b636d175f08577e83d8c436653da47fdd31355bff4f9c9815c0",
-      "line_count": 408,
+      "sha256": "194d2f9fd65775f8247f466dc312c94ca9e14b4b07d2033d06978d99d72e64b0",
+      "line_count": 410,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -2000,8 +2069,8 @@
       "name": "skill-stocktake",
       "title": "Skill Stocktake",
       "category": "meta-learning",
-      "version": "2.0.0",
-      "description": "Quality audit and library maintenance for the skill system. Use quarterly or when the skill library feels bloated or stale. Produces a Keep/Improve/Update/Retire/Merge verdict for every skill with self-contained reasons and actionable next steps. Covers inventory listing, quality evaluation against rubric, verdict assignment, and action list generation for non-Keep verdicts.",
+      "version": "2.1.0",
+      "description": "Quality audit and library maintenance for the skill system. Use quarterly or when the skill library feels bloated or stale. Produces a Keep/Improve/Update/Retire/Merge verdict for every skill with self-contained reasons and actionable next steps, covering inventory listing, quality evaluation against rubric, verdict assignment, and action list generation.",
       "triggers": [
         "audit skills",
         "skill stocktake",
@@ -2010,14 +2079,17 @@
         "clean up skills",
         "skills getting stale",
         "skill library audit",
-        "quality review"
+        "quality review",
+        "/skill-stocktake",
+        "stocktake",
+        "audit"
       ],
       "dependencies": [
         "continuous-learning-v2: recommended",
         "autoresearch-loop: recommended"
       ],
-      "sha256": "1161a965189515ec0df6b2db27a0c5c62a74f00a19bbbae5a82b197ad1302de1",
-      "line_count": 270,
+      "sha256": "648d2265a9c4c5d85ec925bb91b4321d36a124cdb1a9c40c46f715d89e7bd75a",
+      "line_count": 273,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -2049,7 +2121,9 @@
         "system design",
         "design system",
         "architecture review",
-        "technical direction"
+        "technical direction",
+        "lead",
+        "direction"
       ],
       "dependencies": [
         "brainstorming: recommended",
@@ -2060,8 +2134,8 @@
         "frontend-architect: optional",
         "infra-architect: optional"
       ],
-      "sha256": "aa5d5dc47a061701b265d4f080054103dd8af837f7818803ca81596c251187c6",
-      "line_count": 462,
+      "sha256": "ca3fa36925ec09e2d427419be07dc698ecec1f7197b969aa8cba222c3049dd9c",
+      "line_count": 464,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -2092,15 +2166,17 @@
         "write tests first",
         "red green refactor",
         "test first",
-        "write tests"
+        "write tests",
+        "tdd",
+        "cycle"
       ],
       "dependencies": [
         "executing-plans: recommended",
         "cost-aware-llm-pipeline: optional",
         "rtk: recommended"
       ],
-      "sha256": "456dd7346e435a922a6669ad792b52d38eac1d128b28c2275c6694bf42c70909",
-      "line_count": 387,
+      "sha256": "e6df3d2e9df950db4613d8aa80d62147f125f7182591a5c4e7d6f5380a61d555",
+      "line_count": 389,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -2141,7 +2217,7 @@
         "context-mode: optional",
         "rtk: optional"
       ],
-      "sha256": "9d802935e67afc9b35c6793968d2cd55b19ee943a372c86fbfdd8dd3307fc35f",
+      "sha256": "ab1e2d3da45eb160e55fb76809939ac8711bf256790258de81f6776ea9514693",
       "line_count": 337,
       "sections": {
         "Identity": true,
@@ -2175,15 +2251,17 @@
         "switch contexts",
         "parallel work",
         "multi-branch workflow",
-        "work with git"
+        "work with git",
+        "worktrees",
+        "git"
       ],
       "dependencies": [
         "finishing-a-development-branch: recommended",
         "receiving-code-review: optional",
         "git: required"
       ],
-      "sha256": "b54d61ac1cdb5f05a38e7c53c56f9920831bfda333ab893324dd1a4eda91ac66",
-      "line_count": 409,
+      "sha256": "00d8ebed27047abee280fe580ef0fc4e78c52c35007ec877075a11c778fba8b5",
+      "line_count": 411,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -2214,15 +2292,16 @@
         "WCAG",
         "design tokens",
         "interaction design",
-        "improve UX"
+        "improve UX",
+        "/ux-designer"
       ],
       "dependencies": [
         "product-manager: recommended",
         "frontend-architect: recommended",
         "verification-loop: recommended"
       ],
-      "sha256": "7a8ae1c7021e4ca634d6595444c51e0ce422f3c8112e8b206931503dd1c0c35b",
-      "line_count": 252,
+      "sha256": "9c0db6e091618a0a6536d0cc0f2d4c948729febd2470234e05ae16c9a436b26a",
+      "line_count": 253,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -2259,7 +2338,9 @@
         "verify this works",
         "CI/CD verify",
         "verify this",
-        "mark task done"
+        "mark task done",
+        "verify",
+        "gate"
       ],
       "dependencies": [
         "rtk: recommended",
@@ -2267,8 +2348,8 @@
         "security-reviewer: recommended",
         "context-optimizer: recommended"
       ],
-      "sha256": "b46a9854001bf0b0c1ce8b6c5affc5b97401a7aff711bc934976b594da6ecf57",
-      "line_count": 288,
+      "sha256": "2b6758ed7253763af894a352a6a9d4b507b4bc7dcb897aa558cefe73274f5915",
+      "line_count": 290,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -2302,15 +2383,16 @@
         "distributed workflow",
         "retry strategy",
         "dead letter queue",
-        "orchestrate workflow"
+        "orchestrate workflow",
+        "/workflow-orchestrator"
       ],
       "dependencies": [
         "verification-loop: recommended",
         "observability-specialist: recommended",
         "content-hash-cache-pattern: optional"
       ],
-      "sha256": "aea3ccb380d3803ace3c45acab67c09ebea6291270e3c2b035d3a58ba305c2a7",
-      "line_count": 277,
+      "sha256": "401e96f2a0389aff9a94169b79b8f9444af1fec9c0c625b74280b26c86d0098f",
+      "line_count": 278,
       "sections": {
         "Identity": true,
         "When to Use": true,
@@ -2342,7 +2424,9 @@
         "break this down",
         "implementation plan",
         "task breakdown",
-        "execution plan"
+        "execution plan",
+        "plan",
+        "breakdown"
       ],
       "dependencies": [
         "brainstorming: recommended",
@@ -2350,8 +2434,8 @@
         "cost-aware-llm-pipeline: optional",
         "context-mode: optional"
       ],
-      "sha256": "9a254eb04c47d66004b67cbe925213d7312a5223a3f0a9e5a31b8f6dac61e8b8",
-      "line_count": 415,
+      "sha256": "d6fba6a45f2e6f515fe772ca3d65f8f83806a6cfbafca3e2e407f84e87c30ab5",
+      "line_count": 417,
       "sections": {
         "Identity": true,
         "When to Use": true,

@@ -17,6 +17,8 @@ triggers:
   - "PR review"
   - "create PR"
   - "pull request"
+  - "pr"
+  - "review"
 dependencies:
   - test-driven-development: optional
   - verification-loop: recommended

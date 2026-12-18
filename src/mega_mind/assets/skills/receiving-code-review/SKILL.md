@@ -16,6 +16,8 @@ triggers:
   - "address PR comments"
   - "respond to reviewer"
   - "handle review feedback"
+  - "feedback"
+  - "reviewer"
 dependencies:
   - requesting-code-review: required
   - finishing-a-development-branch: required

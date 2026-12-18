@@ -22,6 +22,8 @@ triggers:
   - "CI/CD verify"
   - "verify this"
   - "mark task done"
+  - "verify"
+  - "gate"
 dependencies:
   - rtk: recommended
   - plankton-code-quality: recommended

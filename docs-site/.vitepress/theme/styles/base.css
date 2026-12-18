@@ -1,0 +1,340 @@
+/* ==========================================================================
+   Base — nav, sidebar, docs pages, search, footer
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--mm-accent);
+  color: var(--mm-accent-ink);
+}
+
+body {
+  font-family: var(--mm-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:where(a, button, input, summary, select):focus-visible {
+  outline: 2px solid var(--mm-brand-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Nav ---------- */
+
+.VPNavBar {
+  background: color-mix(in srgb, var(--mm-bg) 86%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid var(--mm-line-soft);
+}
+
+.VPNavBar .curtain {
+  display: none;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  font-size: 16px;
+}
+
+.VPNavBarTitle .logo {
+  width: 26px;
+  height: 26px;
+}
+
+.VPNavBarMenuLink {
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.VPNavBarMenuLink.active,
+.VPNavBarMenuLink:hover {
+  color: var(--mm-brand-text);
+}
+
+.VPNavBarAppearance .VPSwitchAppearance {
+  width: 38px;
+  height: 22px;
+}
+
+.VPNavScreen {
+  background: var(--mm-bg);
+}
+
+/* ---------- Local search button + modal ---------- */
+
+.DocSearch-Button {
+  border: 1px solid var(--mm-line) !important;
+  border-radius: 8px !important;
+  background: var(--mm-bg-soft) !important;
+  height: 36px;
+}
+
+.DocSearch-Button:hover {
+  border-color: var(--mm-line-strong) !important;
+}
+
+.DocSearch-Button .DocSearch-Button-Placeholder {
+  font-size: 13px;
+  color: var(--mm-text-2);
+}
+
+/* ---------- Sidebar ---------- */
+
+.VPSidebar {
+  background: var(--mm-bg) !important;
+  border-right: 1px solid var(--mm-line-soft);
+  padding-top: 24px;
+}
+
+.VPSidebarItem.level-0 > .item > .text,
+.VPSidebarItem.level-0 > .item > .link > .text {
+  font-family: var(--mm-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mm-text-3);
+}
+
+.VPSidebarItem .link {
+  border-radius: 6px;
+}
+
+.VPSidebarItem .link .text {
+  font-size: 15px;
+  font-weight: 450;
+}
+
+.VPSidebarItem.level-1.is-active > .item > .link > .text,
+.VPSidebarItem.level-1 > .item > .link.active > .text {
+  color: var(--mm-brand-text);
+  font-weight: 600;
+}
+
+.VPSidebarItem.level-1.is-active > .item > .link {
+  background: var(--mm-accent-soft);
+}
+
+/* ---------- Doc pages ---------- */
+
+.vp-doc {
+  line-height: 1.7;
+  font-size: 15.5px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc h1 {
+  font-size: clamp(2rem, 3.6vw, 2.7rem);
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  margin-bottom: 18px;
+}
+
+.vp-doc h2 {
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: 1px solid var(--mm-line-soft);
+  border-bottom: none;
+  padding-bottom: 0;
+  font-size: 1.4rem;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+
+.vp-doc h3 {
+  margin-top: 30px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.vp-doc p {
+  color: var(--mm-text-2);
+}
+
+.vp-doc strong {
+  color: var(--mm-text);
+  font-weight: 600;
+}
+
+.vp-doc a {
+  color: var(--mm-brand-text);
+  text-decoration-color: color-mix(in srgb, var(--mm-brand-text) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+.vp-doc a:hover {
+  color: var(--mm-brand-hover);
+  text-decoration-color: var(--mm-brand-hover);
+}
+
+.vp-doc :not(pre) > code {
+  font-family: var(--mm-mono);
+  font-size: 0.84em;
+  color: var(--mm-text);
+  background: var(--mm-bg-soft);
+  border: 1px solid var(--mm-line-soft);
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+.vp-doc div[class*='language-'] {
+  background: var(--mm-code-bg);
+  border: 1px solid var(--mm-line-soft);
+  border-radius: 12px;
+}
+
+.vp-doc div[class*='language-'] code {
+  font-family: var(--mm-mono);
+  font-size: 13px;
+}
+
+.vp-doc [class*='language-'] > span.lang {
+  font-family: var(--mm-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mm-text-3);
+}
+
+.vp-doc ul li::marker {
+  color: var(--mm-brand-text);
+}
+
+.vp-doc blockquote {
+  border-left: 2px solid var(--mm-accent);
+  background: var(--mm-accent-soft);
+  border-radius: 0 10px 10px 0;
+  padding: 4px 18px;
+  margin: 20px 0;
+}
+
+.vp-doc blockquote p {
+  color: var(--mm-text-2);
+}
+
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+}
+
+.vp-doc th {
+  font-family: var(--mm-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mm-text-3);
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mm-line-strong);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.vp-doc td {
+  padding: 10px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--mm-line-soft);
+  color: var(--mm-text-2);
+}
+
+.vp-doc tr:hover td {
+  background: color-mix(in srgb, var(--mm-bg-soft) 55%, transparent);
+}
+
+.vp-doc table code {
+  white-space: nowrap;
+}
+
+.vp-doc hr {
+  border-color: var(--mm-line-soft);
+}
+
+/* ---------- Doc footer / pager ---------- */
+
+.VPDocFooter {
+  border-top: 1px solid var(--mm-line-soft);
+}
+
+.edit-link-button {
+  font-family: var(--mm-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--mm-text-3);
+}
+
+.pager-link {
+  border: 1px solid var(--mm-line-soft);
+  border-radius: 12px;
+  background: var(--mm-bg-alt);
+  transition: border-color 0.18s ease;
+}
+
+.pager-link:hover {
+  border-color: var(--mm-line-strong);
+}
+
+.pager-link .desc {
+  font-family: var(--mm-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mm-text-3);
+}
+
+.pager-link .title {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--mm-brand-text);
+}
+
+/* ---------- Footer ---------- */
+
+.VPFooter {
+  border-top: 1px solid var(--mm-line-soft);
+  background: var(--mm-bg-alt);
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  font-family: var(--mm-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mm-text-3);
+}
+
+/* ---------- Local nav (mobile) ---------- */
+
+.VPLocalNav {
+  border-bottom: 1px solid var(--mm-line-soft) !important;
+  background: var(--mm-bg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

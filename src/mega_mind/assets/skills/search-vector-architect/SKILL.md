@@ -25,6 +25,7 @@ triggers:
   - "Weaviate"
   - "pgvector"
   - "RAG system"
+  - "/search-vector-architect"
 dependencies:
   - data-engineer: recommended
   - ml-engineer: recommended

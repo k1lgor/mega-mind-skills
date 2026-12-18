@@ -17,6 +17,8 @@ triggers:
   - "deploy branch"
   - "close branch"
   - "finish branch"
+  - "merge"
+  - "ship"
 dependencies:
   - requesting-code-review: required
   - receiving-code-review: required

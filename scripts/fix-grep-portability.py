@@ -4,6 +4,13 @@ Changes:
   grep -FLAGS "a\\|b"  ->  grep -FLAGSE "a|b"  (add -E, replace \\| with |)
   grep -FLAGSE "a|b"   ->  grep -FLAGSE "a|b"  (already fixed)
   \\s  ->  [[:space:]]  (in grep patterns only)
+
+NOTE: This is a ONE-OFF migration codemod. It is NOT part of CI and it
+rewrites files in place. After running it, refresh hashes and the packaged
+asset copy so the manifest/validator stay green:
+
+    python scripts/build-manifest.py
+    python scripts/sync-assets.py
 """
 
 import re
@@ -67,7 +74,7 @@ def main():
             fixed_files += 1
         total += c
     print(f"\nTotal: {total} patterns fixed across {fixed_files} files")
-    return 0 if total > 0 else 0
+    return 0
 
 
 if __name__ == "__main__":

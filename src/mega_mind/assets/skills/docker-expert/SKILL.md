@@ -352,4 +352,4 @@ Our container keeps getting OOM killed in production — debug and fix
 | Version | Date | Changes |
 |---|---|---|
 | 2.0.0 | 2026-07-09 | Full Gold Standard rewrite: added Identity (role/mission/quality bar/differentiator), Workflow with Step 0-5, Blocking Violations table, Verification with quality gates, Performance & Cost, Examples, References, Changelog. Preserved all multi-stage build patterns, Compose stacks, security hardening, debugging patterns, anti-patterns, and failure modes from v1. |
-| 1.0.0 | — | Initial version |
+| 1.0.0 | 2026-03-06 | Initial version |

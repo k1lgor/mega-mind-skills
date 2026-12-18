@@ -21,6 +21,9 @@ triggers:
   - "data drift"
   - "model evaluation"
   - "train model"
+  - "/ml-engineer"
+  - "inference"
+  - "training"
 dependencies:
   - data-engineer: recommended
   - search-vector-architect: recommended

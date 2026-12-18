@@ -17,6 +17,8 @@ triggers:
   - "implementation plan"
   - "task breakdown"
   - "execution plan"
+  - "plan"
+  - "breakdown"
 dependencies:
   - brainstorming: recommended
   - executing-plans: required

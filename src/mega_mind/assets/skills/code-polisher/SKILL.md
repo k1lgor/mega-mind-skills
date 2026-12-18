@@ -16,6 +16,8 @@ triggers:
   - "clean code"
   - "reduce complexity"
   - "refactor code"
+  - "refactor"
+  - "cleanup"
 dependencies:
   - legacy-archaeologist: recommended
   - test-genius: recommended

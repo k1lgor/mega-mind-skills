@@ -62,7 +62,6 @@ def first_sentence(desc: str) -> str:
 
 def render_routing_matrix(manifest: dict, routing: dict) -> str:
     """ASCII request-type mapping, grouped by target skill category."""
-    agents = sorted(r["skill"] for r in routing["routes"] if r["kind"] == "agent")
     by_cat = {c: [] for c in manifest["categories"]}
     by_cat["agents"] = []
     for route in sorted(routing["routes"], key=lambda r: (r["skill"], r["phrases"][0])):
@@ -72,7 +71,11 @@ def render_routing_matrix(manifest: dict, routing: dict) -> str:
             target = next(
                 (s for s in manifest["skills"] if s["name"] == route["skill"]), None
             )
-            by_cat[target["category"] if target else "agents"].append(route)
+            if target is None:
+                raise ValueError(
+                    f"routing target '{route['skill']}' is not a skill in the manifest"
+                )
+            by_cat[target["category"]].append(route)
 
     sections = []
     for cat, routes in by_cat.items():
@@ -162,24 +165,33 @@ REGIONS = [
     (ROOT / "docs-site" / "index.md", "category-table", render_category_table),
 ]
 
-REGION_RE = re.compile(
-    r"<!-- BEGIN GENERATED: ([a-z-]+) -->\n.*?<!-- END GENERATED: \1 -->\n?",
-    re.DOTALL,
-)
-
 
 def render_region(region_id: str, manifest: dict, routing: dict) -> str:
     fn = next(f for _, rid, f in REGIONS if rid == region_id)
     return fn(manifest, routing)
 
 
-def replace_region(text: str, region_id: str, content: str) -> str:
-    block = f"{REGION_START.format(region=region_id)}\n{GENERATED_NOTE}\n{content}\n{REGION_END.format(region=region_id)}\n"
+def region_block(region_id: str, content: str) -> str:
+    return (
+        f"{REGION_START.format(region=region_id)}\n{GENERATED_NOTE}\n{content}\n"
+        f"{REGION_END.format(region=region_id)}\n"
+    )
+
+
+def _region_pattern(region_id: str) -> re.Pattern[str]:
     start, end = REGION_START.format(region=region_id), REGION_END.format(region=region_id)
-    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end) + r"\n?", re.DOTALL)
-    if pattern.search(text):
-        return pattern.sub(block, text, count=1)
-    return text + block  # region absent — append at end of file
+    return re.compile(re.escape(start) + r".*?" + re.escape(end) + r"\n?", re.DOTALL)
+
+
+def replace_region(text: str, region_id: str, content: str) -> str:
+    block = region_block(region_id, content)
+    pattern = _region_pattern(region_id)
+    if not pattern.search(text):
+        raise ValueError(
+            f"region '{region_id}' not found — expected "
+            f"{REGION_START.format(region=region_id)} ... {REGION_END.format(region=region_id)}"
+        )
+    return pattern.sub(block, text, count=1)
 
 
 def main() -> int:
@@ -196,33 +208,38 @@ def main() -> int:
         content = render_region(region_id, manifest, routing)
         text = path.read_text(encoding="utf-8")
         if check:
-            # extract THIS region's fenced block (REGION_RE alone would match
-            # the first generated block in the file, which may be another region)
-            pattern = re.compile(
-                re.escape(REGION_START.format(region=region_id))
-                + r"\n.*?"
-                + re.escape(REGION_END.format(region=region_id))
-                + r"\n?",
-                re.DOTALL,
-            )
+            # extract THIS region's fenced block (a generic generated-block match
+            # would grab the first block in the file, which may be another region)
+            pattern = _region_pattern(region_id)
             m = pattern.search(text)
-            existing_block = m.group(0) if m else ""
-            rendered = replace_region("", region_id, content)
+            if not m:
+                failures.append(
+                    f"{path.relative_to(ROOT)}: region '{region_id}' not found — expected "
+                    f"{REGION_START.format(region=region_id)} ... {REGION_END.format(region=region_id)}"
+                )
+                continue
+            existing_block = m.group(0)
+            rendered = region_block(region_id, content)
             if existing_block != rendered:
                 failures.append(
                     f"{path.relative_to(ROOT)}: region '{region_id}' is stale — run `python scripts/render-skills.py`"
                 )
         else:
-            expected = replace_region(text, region_id, content)
+            try:
+                expected = replace_region(text, region_id, content)
+            except ValueError as exc:
+                print(f"[ERROR] {path.relative_to(ROOT)}: {exc}", file=sys.stderr)
+                failures.append(f"{path.relative_to(ROOT)}: {exc}")
+                continue
             if text != expected:
                 path.write_text(expected, encoding="utf-8", newline="\n")
                 print(f"[UPDATED] {path.relative_to(ROOT)} (region {region_id})")
 
+    if failures:
+        for f in failures:
+            print(f"[{'STALE' if check else 'ERROR'}] {f}", file=sys.stderr)
+        return 1
     if check:
-        if failures:
-            for f in failures:
-                print(f"[STALE] {f}", file=sys.stderr)
-            return 1
         print(f"[OK] all {len(REGIONS)} generated regions are fresh")
         return 0
     print("[OK] rendering complete")

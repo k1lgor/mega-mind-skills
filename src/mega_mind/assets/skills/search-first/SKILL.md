@@ -18,6 +18,9 @@ triggers:
   - "prior art"
   - "dependency decision"
   - "search for library"
+  - "/search-first"
+  - "research"
+  - "library"
 dependencies:
   - mega-mind: recommended
   - brainstorming: recommended
@@ -164,6 +167,26 @@ grep -c "Search-First Research\|search-first" docs/
 | Documentation | Research summary exists before implementation | Write summary before implementing |
 | Freshness | Library has commit in last 12 months | Find maintained alternative or fork |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per search |
+|---|---|---|
+| Need definition | Haiku | $0.01-$0.02 |
+| Parallel search orchestration | None (deterministic) | $0.00 |
+| Candidate scoring (5 candidates) | Haiku | $0.02-$0.05 |
+| Decision synthesis | Sonnet | $0.05-$0.10 |
+| Security audit review | Haiku | $0.01-$0.03 |
+
+### Token Budget
+
+- **Research summary:** ~500-1000 tokens per feature
+- **Candidate evaluation (5 libs):** ~1-2KB input, ~300-600 tokens output
+- **Full search-first cycle:** ~2-4KB total
+- **Expected context usage:** 1-3KB per research session
+- **When to context-optimize:** When evaluating 10+ candidates or searching across 3+ package registries
+
 ## Examples
 
 ### Example 1: Schema Validation Library
@@ -207,26 +230,6 @@ grep -c "Search-First Research\|search-first" docs/
 | Multiple options, no clear winner, analysis paralysis | Evaluated on stars alone without rubric | Apply full rubric; pick highest total score |
 | Library has known CVE not yet patched | Security scan skipped | Run `npm audit` immediately; find alternative |
 | License is AGPL, incompatible with proprietary product | License column skipped during evaluation | Check LICENSE before integration; choose MIT/Apache |
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per search |
-|---|---|---|
-| Need definition | Haiku | $0.01-$0.02 |
-| Parallel search orchestration | None (deterministic) | $0.00 |
-| Candidate scoring (5 candidates) | Haiku | $0.02-$0.05 |
-| Decision synthesis | Sonnet | $0.05-$0.10 |
-| Security audit review | Haiku | $0.01-$0.03 |
-
-### Token Budget
-
-- **Research summary:** ~500-1000 tokens per feature
-- **Candidate evaluation (5 libs):** ~1-2KB input, ~300-600 tokens output
-- **Full search-first cycle:** ~2-4KB total
-- **Expected context usage:** 1-3KB per research session
-- **When to context-optimize:** When evaluating 10+ candidates or searching across 3+ package registries
 
 ## References
 

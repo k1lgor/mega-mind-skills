@@ -167,7 +167,15 @@ def route(request, as_json, shared_dir):
     decision = resolve(request, load_routing(shared))
     if decision is None:
         if as_json:
-            click.echo(json.dumps({"request": request, "target": None}))
+            click.echo(
+                json.dumps(
+                    {
+                        "request": request,
+                        "target": None,
+                        "reason": "no routing phrase matched",
+                    }
+                )
+            )
         else:
             click.echo(
                 click.style(f"[UNROUTED] {request}", fg="yellow")

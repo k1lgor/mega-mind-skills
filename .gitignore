@@ -79,9 +79,17 @@ docs/plans/
 src/mega_mind/assets/evals/
 
 # =============================================================================
-# MkDocs build output (regenerated on deploy)
+# Docs site build output (VitePress; regenerated on deploy)
 # =============================================================================
 site/
+
+# =============================================================================
+# Node / VitePress site toolchain (local install, caches, generated data)
+# =============================================================================
+docs-site/.vitepress/cache/
+docs-site/.vitepress/dist/
+docs-site/public/routing-demo.json
+.playwright-mcp/
 
 # Windows reserved device name (artifact)
 nul
@@ -101,3 +109,6 @@ nul
 .omo/
 .codegraph/
 .mimocode/
+.omx/
+.python-version
+node_modules/

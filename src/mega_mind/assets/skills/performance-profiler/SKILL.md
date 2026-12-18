@@ -18,6 +18,7 @@ triggers:
   - "Lighthouse"
   - "bundle size"
   - "N+1 query"
+  - "/performance-profiler"
 dependencies:
   - verification-loop: recommended
   - rtk: optional

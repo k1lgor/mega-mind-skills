@@ -1,6 +1,13 @@
 #!/usr/bin/env python
 """Normalize headings across all skills:
 ## When to Activate  ->  ## When to Use
+
+NOTE: This is a ONE-OFF migration codemod. It is NOT part of CI and it
+rewrites files in place. After running it, refresh hashes and the packaged
+asset copy so the manifest/validator stay green:
+
+    python scripts/build-manifest.py
+    python scripts/sync-assets.py
 """
 
 import sys
@@ -34,10 +41,14 @@ def main():
         else:
             not_fixed.append(f.parent.name)
 
-    print(f"Fixed {len(fixed)} files:")
-    for s in fixed:
-        print(f"  {s}")
-    print(f"\nNo change ({len(not_fixed)} files): all headings already canonical")
+    if fixed:
+        print(f"Fixed {len(fixed)} files:")
+        for s in fixed:
+            print(f"  {s}")
+        if not_fixed:
+            print(f"\nUnchanged ({len(not_fixed)} files): headings already canonical")
+    else:
+        print(f"Fixed 0 files: all headings already canonical ({len(not_fixed)} files)")
     return 0
 
 

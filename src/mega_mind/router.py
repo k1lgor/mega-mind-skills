@@ -18,7 +18,8 @@ in CI instead of trusted by reading:
   5. Unambiguous skill frontmatter triggers are a fallback, so a skill that has
      no curated routing phrase is still reachable.
   6. No match and no failure signal means the request is unrouted; callers get
-     ``None`` plus a reason rather than a silent wrong answer.
+     ``None`` rather than a silent wrong answer (the CLI prints guidance and
+     exits non-zero).
 
 Nothing here calls a model or the network.
 """
@@ -158,8 +159,36 @@ CHAIN_SIGNALS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("Release", ("release", "version bump", "changelog", "rollout", "publish")),
     ("Bug Fix", ("bug", "defect", "regression", "broken", "failing")),
     ("Autoresearch / Self-Improvement", ("autoresearch", "self-improvement", "improve skills")),
+    (
+        "Skill Evolution",
+        (
+            "skill evolution",
+            "existing skill",
+            "existing skills",
+            "evolve a skill",
+            "evolve skills",
+            "improve a skill",
+            "update a skill",
+            "skill updates",
+            "skill maintenance",
+        ),
+    ),
     ("Autonomous Development", ("autonomous", "without intervention", "unattended")),
     ("New Project", ("greenfield", "new project", "from scratch", "boilerplate")),
+    (
+        "High-Complexity Multi-Agent",
+        (
+            "multi-faceted",
+            "multi faceted",
+            "high-complexity",
+            "high complexity",
+            "multi-perspective",
+            "multi perspective",
+            "multiple subsystems",
+            "multi-subsystem",
+            "multi subsystem",
+        ),
+    ),
     (
         "Feature Development (Z-Pattern)",
         ("feature", "implement", "build", "add support", "end-to-end", "end to end"),
@@ -251,12 +280,12 @@ def load_routing(shared_dir: Path) -> RoutingData:
 def find_shared_dir(start: Path | None = None) -> Path | None:
     """Locate a ``shared/`` directory holding routing.json + the manifest.
 
-    Checks the packaged assets first (always available in a wheel), then walks
-    up from ``start`` looking for an installed ``.agent/shared``.
+    Walks up from ``start`` (default: cwd) first, so a project's installed
+    ``shared/`` tree (``.agent``, ``.pi``, ``.claude``, ``.codex``,
+    ``.opencode`` or ``.github``) is used in preference to the copy shipped
+    inside the package. The packaged assets are the fallback when no project
+    tree is found.
     """
-    packaged = Path(__file__).resolve().parent / "assets" / "shared"
-    if (packaged / "routing.json").exists():
-        return packaged
     current = (start or Path.cwd()).resolve()
     for directory in [current, *current.parents]:
         for candidate in (
@@ -264,9 +293,14 @@ def find_shared_dir(start: Path | None = None) -> Path | None:
             directory / ".pi" / "shared",
             directory / ".claude" / "shared",
             directory / ".codex" / "shared",
+            directory / ".opencode" / "shared",
+            directory / ".github" / "shared",
         ):
             if (candidate / "routing.json").exists():
                 return candidate
+    packaged = Path(__file__).resolve().parent / "assets" / "shared"
+    if (packaged / "routing.json").exists():
+        return packaged
     return None
 
 
@@ -279,7 +313,8 @@ class Decision:
 
     target: str
     kind: str  # "skill" or "agent"
-    layer: str  # "routing" | "persona" | "trigger" | "failure-fallback" | "test-type"
+    #: "routing" | "persona" | "trigger" | "failure-fallback" | "test-type" | "hint" | "chain"
+    layer: str
     matched: str
     chain: str | None = None
     deferred_to: tuple[str, ...] = field(default_factory=tuple)
@@ -362,10 +397,21 @@ def _best_phrase_match(
     return target, kind, matched, layer
 
 
-def _named_test_type(norm: str) -> tuple[str, str] | None:
+def _named_test_type(text: str) -> tuple[str, str] | None:
+    """Return (target, phrase) when *text* names a test type.
+
+    Words in a phrase may be joined by whitespace or a hyphen ("end-to-end
+    test"), but never by other punctuation: with full normalization
+    "feature end-to-end, tests included" would read as "end to end tests"
+    and steal a whole-chain feature request from its chain head.
+    """
+    lowered = text.lower()
     for target, phrases in NAMED_TEST_TYPES:
         for phrase in phrases:
-            if _has_phrase(norm, normalize(phrase)):
+            words = [re.escape(w) for w in normalize(phrase).split()]
+            if not words:
+                continue
+            if re.search(r"\b" + r"[\s\-]+".join(words) + r"\b", lowered):
                 return target, phrase
     return None
 
@@ -415,16 +461,44 @@ def route(text: str, data: RoutingData) -> Decision | None:
     if match is None:
         # 6. No phrase: a failure with no known cause still has an owner.
         if failure:
+            matched_note = (
+                "failure signal with no known root cause"
+                if unknown_cause
+                else "failure signal with a reported root cause"
+            )
             return Decision(
                 target=DEBUGGING,
                 kind="skill",
                 layer="failure-fallback",
-                matched="failure signal with no known root cause",
+                matched=matched_note,
                 chain=chain or "Bug Fix",
-                reason="no routing phrase matched; a failing behaviour routes to debugging first",
+                reason=(
+                    "no routing phrase matched; a failing behaviour with an unknown "
+                    "root cause routes to debugging first"
+                    if unknown_cause
+                    else "no routing phrase matched; a reported failure routes to debugging"
+                ),
             )
 
-        # 6a. Ambiguous speed complaint: identify the bottleneck before choosing a
+        # 6a. Named test type: singular/alternative wording ("write a unit test",
+        # "e2e test the checkout") does not hit the curated generic "write tests"
+        # phrase, but still names a test specialist.
+        named = _named_test_type(text)
+        if named:
+            named_target, named_phrase = named
+            return Decision(
+                target=named_target,
+                kind="skill",
+                layer="test-type",
+                matched=named_phrase,
+                chain=chain,
+                reason=(
+                    f"named test type '{named_phrase}' selects its specialist "
+                    "even without the generic phrase"
+                ),
+            )
+
+        # 6b. Ambiguous speed complaint: identify the bottleneck before choosing a
         # specialist (orchestrator Example 3).
         perf = _performance_hint(norm)
         if perf:
@@ -440,7 +514,7 @@ def route(text: str, data: RoutingData) -> Decision | None:
                 ),
             )
 
-        # 6b. Whole-chain requests ("build this feature end-to-end") name no
+        # 6c. Whole-chain requests ("build this feature end-to-end") name no
         # single skill. They start at the first step of the suggested chain.
         if chain:
             steps = next((s for n, s in data.chains if n == chain), ())
@@ -458,7 +532,7 @@ def route(text: str, data: RoutingData) -> Decision | None:
                     ),
                 )
 
-        # 6c. A build/add verb paired with a feature noun is a feature request even
+        # 6d. A build/add verb paired with a feature noun is a feature request even
         # when no curated phrase covers the wording (orchestrator Example 1).
         if _feature_request(norm):
             steps = next(
@@ -482,7 +556,7 @@ def route(text: str, data: RoutingData) -> Decision | None:
 
     # 2. Named test type beats the generic "write tests" phrase.
     if target == GENERIC_TEST_TARGET:
-        named = _named_test_type(norm)
+        named = _named_test_type(text)
         if named:
             named_target, named_phrase = named
             return Decision(

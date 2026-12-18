@@ -2,7 +2,10 @@
 # task.md Backup & Staleness Checker
 # Usage: ./scripts/backup-task-state.sh [check|backup]
 #
-# Prevents the single-point-of-failure documented in Janus analysis Item 1.
+# LEGACY / ARCHIVAL: this script is not wired into CI or docs. It operates on
+# docs/plans/task.md, which is gitignored scratch state, so it is kept only
+# for local convenience. Do not treat it as part of the release pipeline.
+#
 # - backup: saves a timestamped snapshot of docs/plans/task.md
 # - check: compares current task.md against backup for staleness
 

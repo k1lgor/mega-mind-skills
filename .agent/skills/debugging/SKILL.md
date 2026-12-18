@@ -19,6 +19,8 @@ triggers:
   - "investigate this error"
   - "why is this not working"
   - "fix bug"
+  - "debug"
+  - "bug"
 dependencies:
   - test-genius: required
   - test-driven-development: recommended
@@ -425,4 +427,4 @@ The PDF export fails intermittently with "Gateway Timeout" — happens about 20%
 |---|---|---|
 | 2.0.1 | 2026-10-14 | Routing consistency: added the routing-matrix phrase(s) "fix bug" to frontmatter triggers so skill-level selection matches the matrix. |
 | 2.0.0 | 2026-07-09 | Full Gold Standard rewrite: added Core Principles, enhanced Workflow with Step 0-6 (formal hypothesis-driven loop), Blocking Violations, Verification with quality gates, Performance & Cost, Examples, References, Changelog. Preserved all two-mode content, templates, anti-patterns, and failure modes from v1. |
-| 1.0.0 | — | Initial version |
+| 1.0.0 | 2026-04-05 | Initial version |

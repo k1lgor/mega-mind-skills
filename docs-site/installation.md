@@ -1,6 +1,6 @@
 # Installation
 
-## Step 1 — Install the CLI (v1.1.0)
+## Step 1 — Install the CLI (v1.2.0)
 
 ```bash
 # pip (standard)
@@ -16,7 +16,21 @@ uv tool install mmo
 uvx mmo
 ```
 
-## Step 2 — Initialize in your project
+## Step 2 — Install the hook prerequisite: `context-mode`
+
+`mmo init` writes `hooks.json` files whose entries call the `context-mode` CLI
+(for example `context-mode hook claude-code pretooluse`), so hook integration
+will not work unless `context-mode` is installed first. `mmo doctor` checks
+that `context-mode` is on `PATH` and exits non-zero if it is missing.
+
+**Prerequisites:** Node.js 18+
+
+```bash
+npm install -g context-mode
+context-mode doctor
+```
+
+## Step 3 — Initialize in your project
 
 ```bash
 cd /path/to/your/project
@@ -93,7 +107,7 @@ uvx mmo init --copilot --claude --force
 
 ```bash
 mmo --version
-# Should output: mmo, version 1.1.0
+# Should output: mmo, version 1.2.0
 
 # Check hook dependency + installed-tree integrity
 mmo doctor

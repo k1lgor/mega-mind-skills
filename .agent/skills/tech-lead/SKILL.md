@@ -17,6 +17,8 @@ triggers:
   - "design system"
   - "architecture review"
   - "technical direction"
+  - "lead"
+  - "direction"
 dependencies:
   - brainstorming: recommended
   - writing-plans: recommended

@@ -167,7 +167,7 @@ When a request comes in, analyze it via these 7 steps:
 2. SEARCH FIRST — For feature, new-project, and multi-step work, run `search-first`: does a library, MCP, or existing skill already solve this? If yes, route to adoption/integration, skip chain. Trivial single-file fixes and well-understood mechanical changes may skip this step; record the skip in `task.md`.
 3. APPLY INSTINCTS (skip if .agent/instincts/personal/ does not exist). Apply (0.7+) automatically; mention (0.5-0.7) as options.
 4. CLASSIFY (informed by search results):
-   - New feature → tech-lead → brainstorming → writing-plans
+   - New feature → search-first → tech-lead → brainstorming → writing-plans
    - Library found → search-first (adopt the existing solution)
    - Bug / failing behaviour with unknown root cause → debugging (takes precedence over platform and domain skills: diagnose first, then hand off)
    - Code quality → code-polisher | Security → security-reviewer | Performance → performance-profiler
@@ -175,8 +175,8 @@ When a request comes in, analyze it via these 7 steps:
    - Infra provisioning → infra-architect | Container build/image → docker-expert | Kubernetes (deploys, scaling, or cluster/workload failures) → k8s-orchestrator, but start with debugging when a failure's root cause is unknown | Generic CI/CD pipelines and non-k8s deploys → ci-config-helper
    - Data → data-engineer → data-analyst
    - ML/AI → ml-engineer | Docs → doc-writer | Mobile → mobile-architect | Legacy → legacy-archaeologist
-   - Autonomous pipeline → autonomous-loops | End of session → continuous-learning-v2 | Skill review → skill-stocktake
-   - Pre-PR review of existing code → code-reviewer (agent) | Review process/templates → requesting-code-review (skill)
+   - Autonomous pipeline → autonomous-loops | End of session → continuous-learning-v2 | Skill audit ("review skills", "audit skills") → skill-stocktake
+   - Code review request ("review my code") → code-reviewer (agent) | Review process ("code review") → requesting-code-review (skill)
    - Architecture Decision Record / "create architecture decisions" → architect (agent)
    - "break down complex task" (decomposition beyond one chain) → planner (agent)
    - Quality assurance / test-strategy ownership → qa-engineer (agent)
@@ -343,7 +343,7 @@ wins for judgement calls; a `layer: routing` answer should never be overridden.
 ```
  1. search-first                     → Find existing solutions/boilerplates
  2. tech-lead                        → Define architecture
- 3. [frontend-architect, backend-architect, infra-architect] → Design
+ 3. [frontend-architect, backend-architect, infra-architect] → Design (optional; not a routing.json chain step)
  4. writing-plans                    → Create implementation plan
  5. infra-architect                  → Setup infrastructure
  6. [docker-expert, k8s-orchestrator, ci-config-helper] → DevOps setup
@@ -393,19 +393,21 @@ wins for judgement calls; a `layer: routing` answer should never be overridden.
 
 **Workflow Chain Selection Guide**
 
-| Request Type | Chain |
+| Request Type (example prompt) | Chain |
 |---|---|
-| New feature from scratch | Z-Pattern Feature Development |
-| Confirmed bug | Bug Fix Chain |
-| Production outage / SEV | Incident Response |
-| Version bump + deploy | Release Chain |
-| WCAG / compliance | Accessibility Audit |
-| Resilience stress test | Adversarial Test |
-| Greenfield project | New Project Chain |
-| Existing skill updates | Skill Evolution Chain |
-| System self-improvement | Autoresearch / Self-Improvement |
-| Large multi-faceted feature | High-Complexity Multi-Agent |
-| Repetitive loop, no human | Autonomous Development |
+| New feature (`"new feature"`) | Feature Development (Z-Pattern) |
+| Confirmed bug (`"confirmed bug"`) | Bug Fix |
+| Production outage / SEV (`"production outage"`, `"sev1 outage"`) | Incident Response |
+| Release cut / version bump (`"version bump"`) | Release |
+| WCAG / compliance (`"WCAG audit"`) | Accessibility Audit |
+| Resilience stress test (`"resilience stress test"`) | Adversarial Test |
+| Greenfield project (`"greenfield project"`) | New Project |
+| Existing skill updates (`"existing skill updates"`) | Skill Evolution |
+| System self-improvement (`"system self-improvement"`) | Autoresearch / Self-Improvement |
+| Large multi-faceted feature (`"large multi-faceted feature"`) | High-Complexity Multi-Agent |
+| Unattended repetitive loop (`"unattended repetitive loop"`) | Autonomous Development |
+
+> Chain names and example prompts are literal `mmo route` probes (run it to confirm). Curated-phrase precedence still applies: a request that matches a curated phrase dispatches that skill while attaching the chain (e.g. `"release"` → `ci-config-helper`, chain `Release`; bare `"version bump"` dispatches the chain head `release-manager`).
 
 ### Decomposition Patterns (Alternative to Z-Pattern)
 
@@ -583,6 +585,7 @@ User: "Users are randomly getting logged out"
    2. test-driven-development → Regression test
    3. verification-loop → Verify fix
    4. finishing-a-development-branch → Ship
+   5. continuous-learning-v2 → Extract instincts
 
 📍 Starting with: debugging
 🔍 Hypotheses: session token expiration · cookie config · load balancer affinity · token refresh race

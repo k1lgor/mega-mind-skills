@@ -1,6 +1,8 @@
-# Installing Mega-Mind Skills v1.1.0
+# Installing Mega-Mind Skills v1.2.0
 
 This guide covers how to install the Mega-Mind Gold Standard v2.0 skill set into your project so it is available to your AI coding assistant (Antigravity, GitHub Copilot, Claude Code, OpenCode, Codex, etc.).
+
+> 📖 **Full documentation:** https://k1lgor.github.io/mega-mind-skills — includes an interactive routing playground (`mmo route` in your browser, no model call).
 
 > **v2.0 Update:** All 53 skills conform to the [Gold Standard SKILL.md v2.0](./.agent/shared/GOLD-STANDARD-SKILL.md) specification — 12 required sections per skill including Blocking Violations, Verification with quality gates, Performance & Cost models, structured Examples, and Anti-Patterns tables. Compliance is machine-verified: every install is checked byte-for-byte against `skills-manifest.json`, and `mmo doctor` confirms hook dependencies and tree integrity.
 

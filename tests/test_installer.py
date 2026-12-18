@@ -73,6 +73,45 @@ def test_verify_install_detects_corruption(tmp_path: Path):
     assert any("debugging" in p for p in problems)
 
 
+def test_platform_install_creates_missing_target_dir(tmp_path: Path):
+    """A platform-only install must work when TARGET_DIR does not exist yet."""
+    target = tmp_path / "new" / "nested"
+    assert not target.exists()
+    install_skills(str(target), force=True, codex=True)
+    assert len(list((target / ".codex" / "skills").glob("*/SKILL.md"))) == SKILL_COUNT
+    assert (target / "AGENTS.md").exists()
+    assert not (target / ".agent").exists()
+    assert verify_install(str(target), "codex") == []
+
+
+def test_verify_install_detects_tampered_manifest(tmp_path: Path):
+    """A tampered installed manifest that re-signs a modified skill must fail.
+
+    If verification trusts the installed copy of skills-manifest.json, editing a
+    skill and rewriting its hash in the manifest passes. The installed manifest
+    must be checked against the packaged one instead.
+    """
+    import hashlib
+
+    install_skills(str(tmp_path), force=True)
+    skill = tmp_path / ".agent" / "skills" / "debugging" / "SKILL.md"
+    skill.write_text("# tampered skill content\n", encoding="utf-8", newline="\n")
+
+    manifest_path = tmp_path / ".agent" / "shared" / "skills-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    digest = hashlib.sha256(skill.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    for entry in manifest["skills"]:
+        if entry["name"] == "debugging":
+            entry["sha256"] = digest
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8", newline="\n"
+    )
+
+    problems = verify_install(str(tmp_path), "agent")
+    assert problems, "tampered manifest must not pass verification"
+    assert any("manifest" in p.lower() for p in problems), problems
+
+
 def test_copy_skills_copies_full_directory(tmp_path: Path):
     src = tmp_path / "src-skills"
     (src / "skills" / "demo").mkdir(parents=True)

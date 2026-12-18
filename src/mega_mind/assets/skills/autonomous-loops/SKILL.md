@@ -19,6 +19,9 @@ triggers:
   - "Ralphinho"
   - "DAG orchestration"
   - "autonomous pipeline"
+  - "/autonomous-loops"
+  - "DAG"
+  - "loops"
 dependencies:
   - verification-loop: recommended
   - writing-plans: recommended
@@ -135,6 +138,25 @@ git log --oneline | wc -l
 | CI Gate | Tests run after each iteration; failure stops loop | Add CI check gate |
 | Stagnation | Detector for N consecutive identical outputs | Add stagnation check before running |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per loop |
+|---|---|---|
+| Sequential Pipeline orchestration | Haiku | $0.01-$0.05 |
+| Infinite Agentic Loop (per iteration) | Haiku | $0.01-$0.03 |
+| Continuous PR Loop (per cycle) | Sonnet | $0.10-$0.30 |
+| Stagnation detection check | Haiku | $0.01-$0.02 |
+| Quality gate review | Sonnet | $0.05-$0.15 |
+
+### Token Budget
+
+- **State persistence overhead:** ~100-300 tokens per iteration (state summary)
+- **Expected context usage:** 2-5KB per loop design session
+- **When to context-optimize:** When loops have 10+ iterations or span multiple files per iteration
+- **Use cost-aware-llm-pipeline** for routing loop subtasks to appropriate model tiers
+
 ## Examples
 
 ### Example 1: Sequential Pipeline
@@ -178,25 +200,6 @@ git log --oneline | wc -l
 | Loop produces same output | Detect stagnation. Change approach or escalate. |
 | Loop corrupts files | Use git checkpoint before each iteration. Rollback on regression. |
 | Loop misses completion signal | Persist completion state to an external file checked each iteration. |
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per loop |
-|---|---|---|
-| Sequential Pipeline orchestration | Haiku | $0.01-$0.05 |
-| Infinite Agentic Loop (per iteration) | Haiku | $0.01-$0.03 |
-| Continuous PR Loop (per cycle) | Sonnet | $0.10-$0.30 |
-| Stagnation detection check | Haiku | $0.01-$0.02 |
-| Quality gate review | Sonnet | $0.05-$0.15 |
-
-### Token Budget
-
-- **State persistence overhead:** ~100-300 tokens per iteration (state summary)
-- **Expected context usage:** 2-5KB per loop design session
-- **When to context-optimize:** When loops have 10+ iterations or span multiple files per iteration
-- **Use cost-aware-llm-pipeline** for routing loop subtasks to appropriate model tiers
 
 ## References
 

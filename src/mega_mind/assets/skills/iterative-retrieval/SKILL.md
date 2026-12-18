@@ -17,6 +17,9 @@ triggers:
   - "context refinement"
   - "retrieval loop"
   - "focused context"
+  - "/iterative-retrieval"
+  - "subagent"
+  - "refinement"
 dependencies:
   - search-vector-architect: recommended
   - context-optimizer: recommended
@@ -116,6 +119,24 @@ python -c "from stats import early_exit_rate; print(f'Early exit: {early_exit_ra
 | Deduplication | No duplicate chunks across cycles | Add chunk ID tracking and exclusion |
 | Subagent Context | No full-repo dumps in prompt | Verify file count in prompt <= threshold |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per cycle |
+|---|---|---|
+| DISPATCH (search query generation) | Haiku | $0.01-$0.02 |
+| EVALUATE (relevance scoring, 10 files) | Haiku | $0.02-$0.05 |
+| REFINE (query update) | Haiku | $0.01-$0.02 |
+| Subagent prompt assembly | None (deterministic) | $0.00 |
+
+### Token Budget
+
+- **Per retrieval cycle (10 files):** ~2-5KB retrieved content
+- **Hard cap (30% of context window):** ~30KB at 100K window, ~60KB at 200K window
+- **Expected context usage:** 1-3KB per retrieval configuration session
+- **When to context-optimize:** When performing retrieval across 5+ subsystems or at 200K+ context windows
+
 ## Examples
 
 ### Example 1: Bug Fix Context
@@ -160,24 +181,6 @@ python -c "from stats import early_exit_rate; print(f'Early exit: {early_exit_ra
 | Context window fills with retrieved chunks, leaving no room for generation | Retrieval budget not capped | Set hard retrieval budget (e.g. 30% of context window) |
 | Same chunk retrieved multiple times | Deduplication not implemented | Track retrieved chunk IDs; exclude already-retrieved chunks |
 | Retrieval quality degrades silently after embedding model update | Embeddings re-indexed with new model but cache not invalidated | Version embedding model; invalidate and re-index when model changes |
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per cycle |
-|---|---|---|
-| DISPATCH (search query generation) | Haiku | $0.01-$0.02 |
-| EVALUATE (relevance scoring, 10 files) | Haiku | $0.02-$0.05 |
-| REFINE (query update) | Haiku | $0.01-$0.02 |
-| Subagent prompt assembly | None (deterministic) | $0.00 |
-
-### Token Budget
-
-- **Per retrieval cycle (10 files):** ~2-5KB retrieved content
-- **Hard cap (30% of context window):** ~30KB at 100K window, ~60KB at 200K window
-- **Expected context usage:** 1-3KB per retrieval configuration session
-- **When to context-optimize:** When performing retrieval across 5+ subsystems or at 200K+ context windows
 
 ## References
 

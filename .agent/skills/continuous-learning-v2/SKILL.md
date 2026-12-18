@@ -17,6 +17,9 @@ triggers:
   - "what have you learned"
   - "capture learning"
   - "end of session"
+  - "/continuous-learning-v2"
+  - "learning"
+  - "instincts"
 dependencies:
   - skill-stocktake: recommended
   - autoresearch-loop: recommended
@@ -148,6 +151,25 @@ grep "confidence:" .agent/instincts/personal/*.yaml
 | Conflict Check | No conflicts with existing instincts | Resolve conflicts before adding |
 | Format Validation | Files parse as valid JSONL/YAML | Fix format errors before session end |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per session |
+|---|---|---|
+| Observation extraction (per session) | Haiku | $0.01-$0.03 |
+| Instinct conflict check (10 instincts) | Haiku | $0.02-$0.05 |
+| Instinct promotion evaluation | Sonnet | $0.05-$0.10 |
+| Skill evolution (3+ instincts → skill) | Sonnet | $0.10-$0.25 |
+
+### Token Budget
+
+- **Observation entry:** ~200-500 tokens per observation
+- **Instinct file:** ~300-800 tokens per instinct
+- **Full learning pipeline run:** ~2-4KB total
+- **Expected context usage:** 1-3KB per end-of-session pipeline
+- **When to context-optimize:** When processing 20+ observations from a long session
+
 ## Examples
 
 ### Example 1: Correction Extraction
@@ -189,25 +211,6 @@ grep "confidence:" .agent/instincts/personal/*.yaml
 | Low-confidence observation promoted without validation | Agent assigns high confidence to pattern observed only once | Only promote to active when confidence >= 0.7 after validation |
 | Instinct conflicts with existing, causing contradictory behaviour | New instinct added without checking for conflicts | Search instinct file for related entries; resolve conflicts with supersedes note |
 | Session observation written too late | Observation captured at end-of-session; key moments forgotten | Write observations immediately after each significant decision |
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per session |
-|---|---|---|
-| Observation extraction (per session) | Haiku | $0.01-$0.03 |
-| Instinct conflict check (10 instincts) | Haiku | $0.02-$0.05 |
-| Instinct promotion evaluation | Sonnet | $0.05-$0.10 |
-| Skill evolution (3+ instincts → skill) | Sonnet | $0.10-$0.25 |
-
-### Token Budget
-
-- **Observation entry:** ~200-500 tokens per observation
-- **Instinct file:** ~300-800 tokens per instinct
-- **Full learning pipeline run:** ~2-4KB total
-- **Expected context usage:** 1-3KB per end-of-session pipeline
-- **When to context-optimize:** When processing 20+ observations from a long session
 
 ## References
 

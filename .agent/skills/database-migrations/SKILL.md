@@ -19,6 +19,9 @@ triggers:
   - "prisma migrate"
   - "drizzle migration"
   - "migrate database"
+  - "/database-migrations"
+  - "prisma"
+  - "drizzle"
 dependencies:
   - data-engineer: optional
   - verification-loop: recommended
@@ -209,7 +212,7 @@ Prisma cannot generate CONCURRENTLY index creation. Write it manually:
 ```bash
 # Create an empty migration shell, then edit the SQL
 npx prisma migrate dev --create-only --name add_email_index_concurrently
-``'
+```
 
 ```sql
 -- prisma/migrations/20260317_add_email_index_concurrently/migration.sql

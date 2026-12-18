@@ -302,4 +302,4 @@ The login flow works but we keep having issues with error messages not showing â
 |---|---|---|
 | 2.0.1 | 2026-10-14 | Routing consistency: added the routing-matrix phrase(s) "e2e tests" to frontmatter triggers so skill-level selection matches the matrix. |
 | 2.0.0 | 2026-07-09 | Full Gold Standard rewrite: added Core Principles, Workflow (Step 0-4), Blocking Violations, Verification with real commands, Performance & Cost, Examples, References, Changelog. Preserved all Playwright/Cypress templates, POM, visual regression, anti-patterns, and failure modes. |
-| 1.0.0 | â€” | Initial version |
+| 1.0.0 | 2026-03-06 | Initial version |

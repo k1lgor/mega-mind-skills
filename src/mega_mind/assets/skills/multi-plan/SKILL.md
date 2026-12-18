@@ -18,9 +18,11 @@ triggers:
   - "plan synthesis"
   - "plan comprehensive"
   - "multi-agent planning"
+  - "/multi-plan"
+  - "synthesis"
+  - "perspectives"
 dependencies:
   - search-first: required
-  - architect: recommended
   - multi-execute: required
   - writing-plans: optional
 ---
@@ -107,6 +109,24 @@ Save to `.agent/plans/<feature-name>.md` with Architecture, Logical Steps, Risk 
 | Risk | Matrix covers all affected subsystems | Add missing subsystem entries |
 | Conflict Resolution | All divergences resolved or flagged | Document decision for each conflict |
 
+## Performance & Cost
+
+### Model Selection
+
+| Phase | Recommended Model | Cost per run |
+|---|---|---|
+| Pre-planning context retrieval | Haiku | $0.01-$0.03 |
+| Technical analysis (up to 5 subsystems) | Sonnet | $0.15-$0.40 |
+| UX/UI analysis | Sonnet | $0.10-$0.30 |
+| Synthesis and conflict resolution | Opus | $0.20-$0.50 |
+
+### Token Budget
+
+- **Expected context usage:** 5-10KB per planning session
+- **Plan artifact size:** 2-5KB (saved to `.agent/plans/`)
+- **When to context-optimize:** When analyzing 10+ subsystems or when each analysis exceeds 5K tokens
+- **Use rtk** for all verification commands in step definitions
+
 ## Examples
 
 ### Example 1: Multi-Subsystem Feature Planning
@@ -141,29 +161,11 @@ Save to `.agent/plans/<feature-name>.md` with Architecture, Logical Steps, Risk 
 - Never skip conflict resolution when the two plans disagree because contradictions that are not resolved before implementation surface mid-build as blocking issues that require costly rework.
 - Never treat the highest-confidence model's plan as automatically correct because confidence reflects the model's training distribution familiarity, not domain correctness, and cross-checking is the entire point of the multi-model approach.
 
-## Performance & Cost
-
-### Model Selection
-
-| Phase | Recommended Model | Cost per run |
-|---|---|---|
-| Pre-planning context retrieval | Haiku | $0.01-$0.03 |
-| Technical analysis (up to 5 subsystems) | Sonnet | $0.15-$0.40 |
-| UX/UI analysis | Sonnet | $0.10-$0.30 |
-| Synthesis and conflict resolution | Opus | $0.20-$0.50 |
-
-### Token Budget
-
-- **Expected context usage:** 5-10KB per planning session
-- **Plan artifact size:** 2-5KB (saved to `.agent/plans/`)
-- **When to context-optimize:** When analyzing 10+ subsystems or when each analysis exceeds 5K tokens
-- **Use rtk** for all verification commands in step definitions
-
 ## References
 
 ### Internal Dependencies
 - `search-first` — Precedes multi-plan for codebase context gathering
-- `architect` — Provides architecture decisions and ADRs
+- `architect` (agent persona, not a skill) — Optional consult for architecture decisions and ADRs
 - `multi-execute` — Consumes plan artifact for implementation
 - `writing-plans` — Alternative for lower-complexity planning
 

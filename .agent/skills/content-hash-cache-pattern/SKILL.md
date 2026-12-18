@@ -16,6 +16,9 @@ triggers:
   - "redundant processing"
   - "deduplicate processing"
   - "cache invalidation"
+  - "/content-hash-cache-pattern"
+  - "cache"
+  - "sha256"
 dependencies:
   - context-optimizer: recommended
 ---
@@ -143,6 +146,20 @@ grep -rn "sha256" src/cache.py
 | Cache Bypass | `--force` flag implemented | Add flag for recovery |
 | Git Safety | `.cache/` in `.gitignore` | Add gitignore entry |
 
+## Performance & Cost
+
+### Parallelization
+
+- **Hashing phase:** Parallelizable across files (I/O-bound, limited by disk speed)
+- **Processing phase:** Parallelizable for independent files, but beware of memory pressure
+- **Cache writes:** Must be sequential per file (atomic rename); parallel writes to different files are safe
+
+### Storage Budget
+
+- **Cache entry size:** Varies by result type (text: ~1KB, structured JSON: ~2-5KB, embeddings: ~10-100KB)
+- **TTL recommendation:** Implement LRU eviction when cache exceeds 1GB or 100K entries
+- **Expected context usage:** 1-2KB per cache pattern design session
+
 ## Examples
 
 ### Example 1: PDF Text Extraction Caching
@@ -176,20 +193,6 @@ grep -rn "sha256" src/cache.py
 - Never store the cache directory in version control because large binary or derived blobs bloat repository history and slow down every clone; always add `.cache/` to `.gitignore`.
 - Never use MD5 or SHA-1 for content hashing because both have known collision attacks, meaning two different inputs can produce the same hash and serve the wrong cached result.
 - Never write cache entries directly without an atomic rename because a process kill mid-write leaves a partial file that the next invocation loads as a valid complete result.
-
-## Performance & Cost
-
-### Parallelization
-
-- **Hashing phase:** Parallelizable across files (I/O-bound, limited by disk speed)
-- **Processing phase:** Parallelizable for independent files, but beware of memory pressure
-- **Cache writes:** Must be sequential per file (atomic rename); parallel writes to different files are safe
-
-### Storage Budget
-
-- **Cache entry size:** Varies by result type (text: ~1KB, structured JSON: ~2-5KB, embeddings: ~10-100KB)
-- **TTL recommendation:** Implement LRU eviction when cache exceeds 1GB or 100K entries
-- **Expected context usage:** 1-2KB per cache pattern design session
 
 ## References
 

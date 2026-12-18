@@ -25,6 +25,7 @@ triggers:
   - "idempotent pipeline"
   - "design database"
   - "build data pipeline"
+  - "/data-engineer"
 dependencies:
   - data-analyst: recommended
   - ml-engineer: recommended

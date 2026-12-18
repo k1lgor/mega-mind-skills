@@ -18,6 +18,7 @@ triggers:
   - "linting hooks"
   - "violation budget"
   - "pre-commit quality"
+  - "/plankton-code-quality"
 dependencies:
   - verification-loop: recommended
   - code-polisher: recommended
@@ -117,6 +118,25 @@ cat scripts/plankton/session-metrics.json
 | Config Protection | All protected file edit attempts blocked | Add missing PreToolUse matchers |
 | Formatting Coverage | Zero auto-fixable violations remain | Ensure formatter covers all project languages |
 
+## Performance & Cost
+
+### Model Selection
+
+| Phase | Recommended Model | Cost per run |
+|---|---|---|
+| Phase 1: Auto-format | None (deterministic tools) | $0.00 |
+| Phase 2: Collect violations | None (deterministic tools) | $0.00 |
+| Phase 3: Style fixes | Haiku | $0.01-$0.03 |
+| Phase 3: Complexity fixes | Sonnet | $0.05-$0.15 |
+
+### Token Budget
+
+- **Phase 1 output:** Zero tokens (silent — never printed to context)
+- **Phase 2 output:** ~50-200 tokens per file (violation summaries only)
+- **Phase 3 subagent payload:** ~500-1000 tokens per file (violation list + file content)
+- **Expected context usage:** 1-3KB per enforcement cycle
+- **When to context-optimize:** When processing 20+ files in a single pass
+
 ## Examples
 
 ### Example 1: Multi-Language Linting Setup
@@ -150,25 +170,6 @@ cat scripts/plankton/session-metrics.json
 - Never widen a linter rule from error to warning to make a violation disappear because this disables blocking enforcement, and the problematic pattern spreads across the codebase unchecked.
 - Never add entire directories to the linter ignore list because this disables quality enforcement on all current and future files in that path, creating a quality blind spot that grows with every new file.
 - Never run Phase 3 (delegated fix) through the most expensive model like Opus because mechanical formatting fixes cost 20x more than necessary when handled by Haiku, wasting the per-task budget.
-
-## Performance & Cost
-
-### Model Selection
-
-| Phase | Recommended Model | Cost per run |
-|---|---|---|
-| Phase 1: Auto-format | None (deterministic tools) | $0.00 |
-| Phase 2: Collect violations | None (deterministic tools) | $0.00 |
-| Phase 3: Style fixes | Haiku | $0.01-$0.03 |
-| Phase 3: Complexity fixes | Sonnet | $0.05-$0.15 |
-
-### Token Budget
-
-- **Phase 1 output:** Zero tokens (silent — never printed to context)
-- **Phase 2 output:** ~50-200 tokens per file (violation summaries only)
-- **Phase 3 subagent payload:** ~500-1000 tokens per file (violation list + file content)
-- **Expected context usage:** 1-3KB per enforcement cycle
-- **When to context-optimize:** When processing 20+ files in a single pass
 
 ## References
 

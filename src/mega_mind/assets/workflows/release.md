@@ -9,7 +9,7 @@ compatibility: Any AI coding agent (Antigravity, Claude Code, Copilot, Cursor, O
 
 Use when preparing a release for staging or production.
 
-**Quick Start:** `/mega-mind execute release` or `/release`
+**Quick Start:** `/mega-mind execute release`, or route a prompt such as `"version bump"` (selects the Release chain → `release-manager`)
 
 ## Prerequisites
 

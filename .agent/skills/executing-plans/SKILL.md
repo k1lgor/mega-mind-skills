@@ -24,6 +24,8 @@ triggers:
   - "resuming interrupted task"
   - "task blocked by"
   - "implement feature"
+  - "execute"
+  - "steps"
 dependencies:
   - writing-plans: required
   - test-driven-development: recommended

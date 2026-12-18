@@ -19,6 +19,7 @@ triggers:
   - "RICE scoring"
   - "MVP definition"
   - "plan feature"
+  - "/product-manager"
 dependencies:
   - tech-lead: recommended
   - writing-plans: recommended
@@ -137,6 +138,27 @@ python -c "total=sum([5,3,8,5]); capacity=45; print(f'Backlog: {total} points / 
 | Estimate | All sprint stories have story points | Cannot plan capacity |
 | DoD | Definition of Done published before sprint | Delay sprint start |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per session |
+|---|---|---|
+| User story creation (per story) | Sonnet | $0.05-$0.15 |
+| RICE scoring (10 features) | Haiku | $0.02-$0.05 |
+| Sprint planning (backlog grooming) | Sonnet | $0.10-$0.25 |
+| MVP definition / scope cutting | Opus | $0.15-$0.40 |
+| Roadmap creation | Sonnet | $0.10-$0.30 |
+| Acceptance criteria review | Haiku | $0.01-$0.03 |
+
+### Token Budget
+
+- **User story:** ~300-600 tokens per story
+- **Sprint backlog (20 stories):** ~6-12KB input, ~4-8KB output
+- **Full product roadmap:** ~5-10KB
+- **Expected context usage:** 3-6KB per product planning session
+- **When to context-optimize:** When managing 50+ item backlogs or creating multi-quarter roadmaps
+
 ## Examples
 
 ### Example 1: User Story Creation
@@ -181,27 +203,6 @@ python -c "total=sum([5,3,8,5]); capacity=45; print(f'Backlog: {total} points / 
 | Feature scoped as MVP but stakeholders treat as final product | "MVP" not defined as learning milestone with follow-up iteration planned | Document MVP scope; explicitly call out excluded features |
 | Priority stack-ranked without effort estimates, causing overcommit | Ordered by value alone; no velocity check | Add estimates to all top-10 items before planning; enforce capacity limit |
 | "Done" definition missing, causing indefinite QA loop | No DoD checklist agreed upon | Publish DoD before sprint starts |
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per session |
-|---|---|---|
-| User story creation (per story) | Sonnet | $0.05-$0.15 |
-| RICE scoring (10 features) | Haiku | $0.02-$0.05 |
-| Sprint planning (backlog grooming) | Sonnet | $0.10-$0.25 |
-| MVP definition / scope cutting | Opus | $0.15-$0.40 |
-| Roadmap creation | Sonnet | $0.10-$0.30 |
-| Acceptance criteria review | Haiku | $0.01-$0.03 |
-
-### Token Budget
-
-- **User story:** ~300-600 tokens per story
-- **Sprint backlog (20 stories):** ~6-12KB input, ~4-8KB output
-- **Full product roadmap:** ~5-10KB
-- **Expected context usage:** 3-6KB per product planning session
-- **When to context-optimize:** When managing 50+ item backlogs or creating multi-quarter roadmaps
 
 ## References
 

@@ -23,6 +23,7 @@ triggers:
   - "insight"
   - "metric"
   - "analyze data"
+  - "/data-analyst"
 dependencies:
   - data-engineer: required
   - ml-engineer: recommended

@@ -2,9 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+> This page is a condensed copy. The root [`CHANGELOG.md`](https://github.com/k1lgor/mega-mind-skills/blob/main/CHANGELOG.md) is the source of truth for the full release history.
+
+## [1.2.0] — 2026-12-18
+
+### 🖥️ New VitePress site + live playground
+
+- **MkDocs Material → VitePress 1.6.4** with a custom dark-first theme (`docs-site/`): obsidian + chartreuse palette with a light toggle, self-hosted Geist / Geist Mono, Phosphor icons, local search, sidebar and outline. `mkdocs.yml` removed.
+- **Live routing playground** (`RoutePlayground.vue` + `router-lite.mjs`): the same deterministic precedence as `mmo route`, running entirely in the browser — no model call, no network. Build-time `build-demo-data.mjs` snapshots `routing.json` / `skills-manifest.json`; differential test vs the Python router: **1,054/1,054 prompts match exactly**.
+- New landing page (hero, stats, bento features, catalogs, quick start) and restyled Installation / Reference / Changelog pages. CI now runs Node 24 + `npm ci` + `npm run docs:build`.
+
+### 🔀 Routing
+
+- All **11/11 chains** are signal-selectable — added `Skill Evolution` and `High-Complexity Multi-Agent`. `find_shared_dir()` prefers project-local routing data across six layouts over packaged assets. Unrouted `--json` includes `reason`.
+- Singular named-test prompts (`"write a unit test"`, `"write an integration test"`, `"write an e2e test"`, `"e2e test the checkout"`) route with `layer: test-type`; generic `write tests` still reaches `test-driven-development`.
+
+### 🛡️ Installer, validator & tests
+
+- `mmo init` creates non-existent nested target directories for every platform flag (fixed `WinError 3`). `verify_install` / `mmo doctor` compare the installed manifest against the packaged one and report `manifest mismatch`.
+- Validator enforces the Gold Standard trigger mix (≥1 slash, ≥2 natural-language, ≥2 keywords); all 53 skills compliant, `skill-stocktake` is **2.1.0**. `render-skills.py` hard-fails on missing region markers / unresolved targets; out-of-order changelogs error; git-less EOL check warns.
+- Test suite **54 → 103** (CLI init/doctor/check, local discovery, singular tests, 11 chains, tampered manifest, nested installs).
+
+### 🐞 Corpus & docs
+
+- `database-migrations` fence fixed; 15 skills reordered (`Performance & Cost` before Examples); 8 legacy changelog dates made ISO; 3 root-relative links fixed; `multi-plan` dependency list corrected; `skill-stocktake` description 3 sentences.
+- Mega-mind examples/chain guide, workflow quick-start commands, README Workflow Chains (all 11), docs-site wording, version enumerations and `docs/routing-tests.md` historical caveat reconciled.
+
 ## [1.1.0] — 2026-11-11
 
-### ✅ Executable routing tests
+### ✅ Executable routing tests (replaces hand-scored fixtures)
 
 - **New deterministic router** (`mega_mind/router.py`) over the shipped data — no model call, no network. It implements the precedence the orchestrator only documented: explicit persona invocation → named test type over generic `write tests` → debugging-first for unknown-cause failures → longest routing phrase → unambiguous trigger fallback → chain selection.
 - **New `mmo route "<request>"`** command (`--json` for machine output, exit 1 when unrouted) — the executable counterpart of the `/mega-mind route` the docs already referenced.

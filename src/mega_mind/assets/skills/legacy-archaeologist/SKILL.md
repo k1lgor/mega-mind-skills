@@ -17,6 +17,8 @@ triggers:
   - "old codebase"
   - "reverse engineer"
   - "work with legacy"
+  - "legacy"
+  - "codebase"
 dependencies:
   - code-polisher: optional
   - test-genius: recommended

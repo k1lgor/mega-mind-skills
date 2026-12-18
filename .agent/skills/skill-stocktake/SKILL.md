@@ -1,11 +1,11 @@
 ---
 name: skill-stocktake
-version: "2.0.0"
+version: "2.1.0"
 compatibility: Any AI coding agent (Antigravity, Claude Code, Copilot, Cursor, OpenCode, Codex, pi, and all tools supporting the Agent Skills open standard)
 description: |
-  Quality audit and library maintenance for the skill system. Use quarterly or when the skill library feels bloated or stale.
-  Produces a Keep/Improve/Update/Retire/Merge verdict for every skill with self-contained reasons and actionable next steps.
-  Covers inventory listing, quality evaluation against rubric, verdict assignment, and action list generation for non-Keep verdicts.
+  Quality audit and library maintenance for the skill system.
+  Use quarterly or when the skill library feels bloated or stale.
+  Produces a Keep/Improve/Update/Retire/Merge verdict for every skill with self-contained reasons and actionable next steps, covering inventory listing, quality evaluation against rubric, verdict assignment, and action list generation.
 category: meta-learning
 triggers:
   - "audit skills"
@@ -16,6 +16,9 @@ triggers:
   - "skills getting stale"
   - "skill library audit"
   - "quality review"
+  - "/skill-stocktake"
+  - "stocktake"
+  - "audit"
 dependencies:
   - continuous-learning-v2: recommended
   - autoresearch-loop: recommended
@@ -186,6 +189,26 @@ grep -rn "verdict:" .agent/skills/*/SKILL.md | wc -l
 | Trigger Conflicts | No identical triggers across different Keep skills | Resolve conflicts by narrowing triggers or merging skills |
 | Summary Table | Standalone summary table present with all four columns | Generate the table before completing the stocktake |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per audit |
+|---|---|---|
+| Inventory listing (50 skills) | Haiku | $0.02-$0.05 |
+| Quality evaluation (per skill) | Sonnet | $0.03-$0.08 |
+| Verdict assignment (50 skills) | Sonnet | $0.15-$0.40 |
+| Action list generation | Sonnet | $0.10-$0.25 |
+| Trigger conflict detection | Haiku | $0.02-$0.05 |
+
+### Token Budget
+
+- **Per-skill evaluation:** ~500-1500 tokens input, ~100-300 tokens output
+- **Full stocktake report (50 skills):** ~10-20KB total
+- **Expected context usage:** 4-10KB per full audit session
+- **When to context-optimize:** When auditing 30+ skills or when evaluating against a multi-dimension rubric
+- **Schedule:** Full audit quarterly (~$5-15 per quarter at current API pricing)
+
 ## Examples
 
 ### Example 1: Full Stocktake
@@ -227,26 +250,6 @@ grep -rn "verdict:" .agent/skills/*/SKILL.md | wc -l
 | Scoring rubric applied inconsistently across runs | Rubric criteria vague; no anchor examples | Anchor each dimension with pass/fail example |
 | Weak skills identified but no action plan | Phase 4 skipped under time pressure | For every non-Keep verdict, create action item |
 
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per audit |
-|---|---|---|
-| Inventory listing (50 skills) | Haiku | $0.02-$0.05 |
-| Quality evaluation (per skill) | Sonnet | $0.03-$0.08 |
-| Verdict assignment (50 skills) | Sonnet | $0.15-$0.40 |
-| Action list generation | Sonnet | $0.10-$0.25 |
-| Trigger conflict detection | Haiku | $0.02-$0.05 |
-
-### Token Budget
-
-- **Per-skill evaluation:** ~500-1500 tokens input, ~100-300 tokens output
-- **Full stocktake report (50 skills):** ~10-20KB total
-- **Expected context usage:** 4-10KB per full audit session
-- **When to context-optimize:** When auditing 30+ skills or when evaluating against a multi-dimension rubric
-- **Schedule:** Full audit quarterly (~$5-15 per quarter at current API pricing)
-
 ## References
 
 ### Internal Dependencies
@@ -254,7 +257,7 @@ grep -rn "verdict:" .agent/skills/*/SKILL.md | wc -l
 - `autoresearch-loop` — Used when stocktake reveals systemic quality issues
 
 ### External Standards
-- [Mega-Mind Gold Standard SKILL.md Template](.agent/shared/GOLD-STANDARD-SKILL.md) — Reference template for skill quality evaluation
+- [Mega-Mind Gold Standard SKILL.md Template](../../shared/GOLD-STANDARD-SKILL.md) — Reference template for skill quality evaluation
 
 ### Related Skills
 - `continuous-learning-v2` — Captures observations from stocktake process
@@ -264,6 +267,6 @@ grep -rn "verdict:" .agent/skills/*/SKILL.md | wc -l
 
 | Version | Date | Changes |
 |---|---|---|
-| 2.0.0 | 2026-07-09 | Upgraded to Gold Standard v2.0: added frontmatter version/category/dependencies, Identity with quality bar, Core Principles, Blocking Violations table, Verification with commands/quality gates, Examples, References, Changelog. |
 | 2.1.0 | 2026-07-10 | Added EXAMPLE OUTPUT section with complete worked example (inventory, verdicts, action items, summary table) to enforce autonomous output generation. Added summary table check to verification checklist and quality gates. |
+| 2.0.0 | 2026-07-09 | Upgraded to Gold Standard v2.0: added frontmatter version/category/dependencies, Identity with quality bar, Core Principles, Blocking Violations table, Verification with commands/quality gates, Examples, References, Changelog. |
 ---

@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Mega-Mind design tokens
+   Dark-first developer tooling: obsidian neutrals, chartreuse signal accent.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --mm-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+  --mm-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular',
+    Menlo, Consolas, monospace;
+
+  /* Light theme */
+  --mm-bg: #f4f6ef;
+  --mm-bg-alt: #ebeee4;
+  --mm-bg-soft: #e4e8da;
+  --mm-bg-elv: #ffffff;
+  --mm-line: #ccd4c4;
+  --mm-line-soft: #dbe1d3;
+  --mm-line-strong: #9caa95;
+  --mm-text: #0f1410;
+  --mm-text-2: #3b473f;
+  --mm-text-3: #63706a;
+  --mm-accent: #c9f23c;
+  --mm-accent-hover: #b6e12a;
+  --mm-accent-ink: #101702;
+  --mm-brand-text: #486700;
+  --mm-brand-hover: #3a5400;
+  --mm-accent-soft: rgba(109, 143, 0, 0.13);
+  --mm-grid: rgba(15, 20, 16, 0.055);
+  --mm-code-bg: #e9ede2;
+  --mm-shadow-lg: 0 30px 80px -44px rgba(15, 20, 16, 0.42);
+
+  /* Terminal card — always dark, both themes */
+  --mm-term-bg: #090d0f;
+  --mm-term-text: #dfe7da;
+  --mm-term-line: #1b2421;
+  --mm-term-accent: #d6ff4d;
+
+  /* VitePress token mapping */
+  --vp-c-bg: var(--mm-bg);
+  --vp-c-bg-alt: var(--mm-bg-alt);
+  --vp-c-bg-elv: var(--mm-bg-elv);
+  --vp-c-bg-soft: var(--mm-bg-soft);
+  --vp-c-text-1: var(--mm-text);
+  --vp-c-text-2: var(--mm-text-2);
+  --vp-c-text-3: var(--mm-text-3);
+  --vp-c-border: var(--mm-line);
+  --vp-c-divider: var(--mm-line);
+  --vp-c-gutter: var(--mm-line-soft);
+  --vp-c-brand-1: var(--mm-brand-text);
+  --vp-c-brand-2: var(--mm-brand-hover);
+  --vp-c-brand-3: var(--mm-accent);
+  --vp-c-brand-soft: var(--mm-accent-soft);
+  --vp-c-default-1: var(--mm-line-strong);
+  --vp-c-default-2: var(--mm-line);
+  --vp-c-default-3: var(--mm-bg-soft);
+  --vp-c-default-soft: var(--mm-bg-soft);
+  --vp-font-family-base: var(--mm-sans);
+  --vp-font-family-mono: var(--mm-mono);
+  --vp-layout-max-width: 1440px;
+  --vp-sidebar-width: 264px;
+  --vp-nav-height: 64px;
+  --vp-nav-bg-color: var(--mm-bg);
+  --vp-nav-screen-bg-color: var(--mm-bg);
+  --vp-local-nav-bg-color: var(--mm-bg);
+  --vp-sidebar-bg-color: var(--mm-bg);
+  --vp-code-block-bg: var(--mm-code-bg);
+  --vp-code-color: var(--mm-brand-text);
+  --vp-code-bg: var(--mm-bg-soft);
+  --vp-code-link-color: var(--mm-brand-text);
+  --vp-code-link-hover-color: var(--mm-brand-hover);
+  --vp-code-copy-code-bg: var(--mm-bg-soft);
+  --vp-code-copy-code-hover-bg: var(--mm-bg-elv);
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #486700;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #3a5400;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: #2e4400;
+  --vp-local-search-bg: var(--mm-bg-elv);
+  --vp-local-search-result-bg: var(--mm-bg-elv);
+  --vp-local-search-result-border: var(--mm-line);
+  --vp-local-search-result-selected-bg: var(--mm-bg-soft);
+  --vp-local-search-result-selected-border: var(--mm-brand-text);
+  --vp-local-search-highlight-bg: var(--mm-accent);
+  --vp-local-search-highlight-text: var(--mm-accent-ink);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --mm-bg: #07090a;
+  --mm-bg-alt: #0a0d0f;
+  --mm-bg-soft: #0f1416;
+  --mm-bg-elv: #12181a;
+  --mm-line: #1d2629;
+  --mm-line-soft: #151c1f;
+  --mm-line-strong: #2c393d;
+  --mm-text: #edf2e9;
+  --mm-text-2: #a7b3ab;
+  --mm-text-3: #6d7c75;
+  --mm-accent: #d6ff4d;
+  --mm-accent-hover: #e4ff7a;
+  --mm-accent-ink: #0c1102;
+  --mm-brand-text: #d6ff4d;
+  --mm-brand-hover: #e4ff7a;
+  --mm-accent-soft: rgba(214, 255, 77, 0.11);
+  --mm-grid: rgba(226, 246, 214, 0.045);
+  --mm-code-bg: #0b1012;
+  --mm-shadow-lg: 0 44px 120px -52px rgba(0, 0, 0, 0.9);
+
+  --vp-button-brand-text: var(--mm-accent-ink);
+  --vp-button-brand-bg: var(--mm-accent);
+  --vp-button-brand-hover-text: var(--mm-accent-ink);
+  --vp-button-brand-hover-bg: #e4ff7a;
+  --vp-button-brand-active-text: var(--mm-accent-ink);
+  --vp-button-brand-active-bg: #c2eb3e;
+}

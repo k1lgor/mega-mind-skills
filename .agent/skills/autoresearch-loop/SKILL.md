@@ -18,6 +18,9 @@ triggers:
   - "skill regression"
   - "improve the skill system"
   - "Karpathy autoresearch"
+  - "/autoresearch-loop"
+  - "evals"
+  - "karpathy"
 dependencies:
   - continuous-learning-v2: recommended
   - skill-stocktake: recommended
@@ -103,6 +106,24 @@ Phase 6: Iterate or Terminate
 | Improvement | Measurable positive delta from baseline | Revert changes with <= 0% improvement |
 | Termination | Diminishing returns detected or all evals pass | Stop iterating when threshold met |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Model | Cost per run |
+|---|---|---|
+| Define quality signal | Sonnet | $0.05-$0.10 |
+| Score skills (10 skills) | Sonnet | $0.10-$0.30 |
+| Generate improvements | Sonnet | $0.10-$0.25 |
+| Regression check (full suite) | Sonnet | $0.20-$0.50 |
+
+### Token Budget
+
+- **Scoring one skill:** ~500-800 tokens input, ~200 tokens output
+- **Full regression suite (50 skills):** ~25K tokens input, ~5K tokens output
+- **Expected context usage:** 3-6KB per iteration
+- **Use context-optimizer** when running the autoresearch loop to manage large scoring outputs
+
 ## Examples
 
 ### Example 1: Routing Accuracy Improvement
@@ -137,24 +158,6 @@ Phase 6: Iterate or Terminate
 - Never skip the weaknesses analysis step between runs because without error analysis, you apply the same interventions every cycle, producing diminishing returns and eventually regressing skills that were already working.
 - Never inflate scores by applying lenient criteria only to the current run and not the baseline because this produces a false convergence signal and masks whether the skill actually improved.
 - Never rewrite the entire SKILL.md when targeted edits suffice because wholesale rewrites destroy validated content and frequently introduce regressions in areas that were already working correctly.
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Model | Cost per run |
-|---|---|---|
-| Define quality signal | Sonnet | $0.05-$0.10 |
-| Score skills (10 skills) | Sonnet | $0.10-$0.30 |
-| Generate improvements | Sonnet | $0.10-$0.25 |
-| Regression check (full suite) | Sonnet | $0.20-$0.50 |
-
-### Token Budget
-
-- **Scoring one skill:** ~500-800 tokens input, ~200 tokens output
-- **Full regression suite (50 skills):** ~25K tokens input, ~5K tokens output
-- **Expected context usage:** 3-6KB per iteration
-- **Use context-optimizer** when running the autoresearch loop to manage large scoring outputs
 
 ## References
 

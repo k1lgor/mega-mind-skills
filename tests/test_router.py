@@ -121,6 +121,78 @@ def test_shared_dir_is_discoverable_from_repo_root():
     assert (shared / "routing.json").exists()
 
 
+def test_shared_dir_prefers_project_local_tree(tmp_path: Path):
+    """An installed project tree wins over the packaged copy shipped in the wheel."""
+    shared = tmp_path / ".agent" / "shared"
+    shared.mkdir(parents=True)
+    (shared / "routing.json").write_text(
+        json.dumps({"schema_version": "1.0", "routes": [], "chains": []}),
+        encoding="utf-8",
+    )
+    nested = tmp_path / "pkg" / "sub"
+    nested.mkdir(parents=True)
+    found = find_shared_dir(nested)
+    assert found is not None
+    assert found.resolve() == shared.resolve()
+
+
+@pytest.mark.parametrize(
+    "dotdir", [".agent", ".pi", ".claude", ".codex", ".opencode", ".github"]
+)
+def test_shared_dir_finds_every_installed_layout_walking_up(tmp_path: Path, dotdir: str):
+    shared = tmp_path / dotdir / "shared"
+    shared.mkdir(parents=True)
+    (shared / "routing.json").write_text(
+        json.dumps({"schema_version": "1.0", "routes": [], "chains": []}),
+        encoding="utf-8",
+    )
+    nested = tmp_path / "pkg" / "sub"
+    nested.mkdir(parents=True)
+    found = find_shared_dir(nested)
+    assert found is not None
+    assert found.resolve() == shared.resolve()
+
+
+def test_shared_dir_falls_back_to_packaged_assets(tmp_path: Path):
+    found = find_shared_dir(tmp_path)
+    assert found is not None
+    assert (found / "routing.json").exists()
+    assert "assets" in found.parts, f"expected packaged assets fallback, got {found}"
+
+
+def test_cli_route_uses_project_local_shared_dir(tmp_path: Path, monkeypatch):
+    """`mmo route` run inside a project reads that project's installed routing data."""
+    shared = tmp_path / ".agent" / "shared"
+    shared.mkdir(parents=True)
+    (shared / "routing.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "routes": [
+                    {
+                        "kind": "skill",
+                        "skill": "debugging",
+                        "phrases": ["zzz local probe"],
+                    }
+                ],
+                "chains": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (shared / "skills-manifest.json").write_text(
+        (SHARED / "skills-manifest.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    nested = tmp_path / "pkg" / "sub"
+    nested.mkdir(parents=True)
+    monkeypatch.chdir(nested)
+
+    result = CliRunner().invoke(cli, ["route", "zzz local probe"])
+    assert result.exit_code == 0, result.output
+    assert "debugging" in result.output
+
+
 # ---------------------------------------------------------------------------
 # Layer separation: agent personas vs skills with the same domain
 # ---------------------------------------------------------------------------
@@ -181,6 +253,25 @@ def test_e2e_named_type_wins(data):
     decision = route("add e2e tests for the checkout flow", data)
     assert decision is not None
     assert decision.target == "e2e-test-specialist"
+
+
+@pytest.mark.parametrize(
+    "prompt, target",
+    [
+        ("write a unit test", "test-genius"),
+        ("write unit test", "test-genius"),
+        ("write an integration test", "test-genius"),
+        ("add an integration test", "test-genius"),
+        ("write an e2e test", "e2e-test-specialist"),
+        ("e2e test the checkout", "e2e-test-specialist"),
+        ("write a capability eval", "eval-harness"),
+    ],
+)
+def test_singular_named_test_types_route_to_their_specialist(data, prompt, target):
+    """Singular named-test wording must not fall through to None or a chain."""
+    decision = route(prompt, data)
+    assert decision is not None, prompt
+    assert (decision.target, decision.kind) == (target, "skill"), (prompt, decision)
 
 
 def test_unknown_root_cause_failure_defers_to_specialist(data):
@@ -253,6 +344,18 @@ def test_failure_outranks_a_performance_hint(data):
     assert decision is not None
     assert decision.target == "debugging"
     assert decision.layer == "failure-fallback"
+
+
+def test_unmatched_failure_with_reported_cause_does_not_claim_unknown(data):
+    reported = route("login fails because the token expired", data)
+    assert reported is not None
+    assert (reported.target, reported.layer) == ("debugging", "failure-fallback")
+    assert "no known root cause" not in reported.matched
+    assert "reported root cause" in reported.matched
+
+    unknown = route("the app crashes on load", data)
+    assert unknown is not None
+    assert "no known root cause" in unknown.matched
 
 
 def test_feature_verb_plus_noun_selects_the_feature_chain(data):
@@ -333,6 +436,43 @@ def test_failure_suppresses_the_release_chain(data):
     assert suggest_chain(
         "cut a release but the build is failing", data, failure=True
     ) != "Release"
+
+
+@pytest.mark.parametrize(
+    "prompt, expected",
+    [
+        ("production outage", "Incident Response"),
+        ("wcag audit", "Accessibility Audit"),
+        ("chaos test", "Adversarial Test"),
+        ("cut a release and bump the version", "Release"),
+        ("confirmed bug", "Bug Fix"),
+        ("improve skills", "Autoresearch / Self-Improvement"),
+        ("existing skill updates", "Skill Evolution"),
+        ("autonomous without intervention", "Autonomous Development"),
+        ("greenfield project", "New Project"),
+        ("large multi-faceted feature", "High-Complexity Multi-Agent"),
+        ("build a feature", "Feature Development (Z-Pattern)"),
+    ],
+)
+def test_every_documented_chain_is_selectable_by_signals(data, prompt, expected):
+    """All 11 routing.json chains must be reachable by router chain signals."""
+    assert suggest_chain(prompt, data) == expected
+
+
+def test_skill_evolution_and_high_complexity_chains_start_at_their_heads(data):
+    evolution = route("existing skill updates", data)
+    assert evolution is not None
+    assert (evolution.chain, evolution.target) == (
+        "Skill Evolution",
+        "continuous-learning-v2",
+    )
+
+    complex_request = route("large multi-faceted feature", data)
+    assert complex_request is not None
+    assert (complex_request.chain, complex_request.target) == (
+        "High-Complexity Multi-Agent",
+        "search-first",
+    )
 
 
 # ---------------------------------------------------------------------------

@@ -357,4 +357,4 @@ Add security scanning and a staging→prod deployment pipe to our existing CI
 | 2.0.2 | 2026-10-14 | Routing consistency: added the routing-matrix phrase(s) "deploy", "release" to frontmatter triggers so skill-level selection matches the matrix. |
 | 2.0.1 | 2026-10-14 | Routing hygiene: removed bare "workflow" trigger (ambiguous with mega-mind; kept CI-specific phrases). |
 | 2.0.0 | 2026-07-09 | Full Gold Standard rewrite: added Core Principles, Workflow with Step 0-6, Blocking Violations, Verification with quality gates and commands, Performance & Cost, Examples, References, Changelog. Preserved all GitHub Actions/GitLab CI templates, best practices, anti-patterns, and failure modes from v1. |
-| 1.0.0 | — | Initial version |
+| 1.0.0 | 2026-03-06 | Initial version |

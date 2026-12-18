@@ -1,53 +1,40 @@
-# Mega-Mind Skills System v1.1.0
+---
+layout: page
+sidebar: false
+pageClass: mm-landing
+title: Mega-Mind Skills System
+description: 53 Gold Standard skills, 11 agent personas and 9 workflows for any AI coding agent — with a deterministic, model-free router that assigns every request.
+---
+<script setup>
+import LandingHero from './.vitepress/theme/components/LandingHero.vue'
+import LandingStats from './.vitepress/theme/components/LandingStats.vue'
+import LandingFeatures from './.vitepress/theme/components/LandingFeatures.vue'
+import RoutePlayground from './.vitepress/theme/components/RoutePlayground.vue'
+</script>
 
-A unified Gold Standard skill system for any AI coding assistant — covering the full software
-development lifecycle from planning through production operations and compliance.
+<LandingHero />
 
-- **53 Gold Standard Skills** — Core workflow, domain expert, meta/learning, and token optimization — every skill meets the [Gold Standard SKILL.md v2.0](https://github.com/k1lgor/mega-mind-skills/blob/main/.agent/shared/GOLD-STANDARD-SKILL.md) specification with 12 required sections including Blocking Violations, Verification with quality gates, Performance & Cost models, and Anti-Patterns tables. Compliance is machine-verified in CI — the routing matrix, skills listing, and every catalog table are generated from `skills-manifest.json` + `routing.json` and can never drift from the skills themselves.
+<LandingStats />
 
-- **11 Agent Personas** — Deep-dive personas for architecture, QA, security, accessibility, adversarial testing, privacy, incidents, and releases.
+<section class="mm-section mm-section--playground" id="playground" aria-labelledby="mm-playground-title">
+  <div class="mm-container">
+    <header class="mm-section-head">
+      <p class="mm-kicker">01 · Live router</p>
+      <h2 id="mm-playground-title">Type a request. Watch it decide.</h2>
+      <p>The same precedence <code>mmo route</code> uses in your terminal, ported to run entirely in this page. No model call, no network — nothing leaves your browser.</p>
+    </header>
+    <RoutePlayground />
+    <p class="mm-section-note">Prefer the CLI? <code>mmo route "&lt;request&gt;" --json</code> returns the same decision as structured output, with exit code 1 when unrouted.</p>
+  </div>
+</section>
 
-- **9 Workflow Chains** — Executable sequences covering the full lifecycle: brainstorm → plan → build → verify → ship → release → operate → learn.
+<LandingFeatures />
 
-- **Multi-Platform** — Works with Antigravity, Claude Code, GitHub Copilot, Cursor, OpenCode, Codex, and pi — any tool supporting the Agent Skills open standard.
+<p class="mm-kicker mm-kicker--page">02 · What&rsquo;s inside</p>
 
-> **New in v1.1.0 (2026-11-11):** The routing layer is now **executable and tested**. A deterministic router (`mega_mind/router.py`) backs a new **`mmo route "<request>"`** command, applying the precedence the orchestrator only documented before — no model call. `tests/test_router.py` proves 78/78 curated phrases, 53/53 skills, 11/11 agents and the skill's own examples route to their documented target *and layer*. Writing the tests exposed four real defects (whole-chain requests unrouted, published examples matching nothing, a CLI crash on non-UTF-8 consoles, routes not kind-checked). See the [changelog](changelog.md) for details.
+## Inside the system
 
-> **New in v1.0.5 (2026-10-14):** All 11 agent personas were prompt-tested against their own documented rules and hardened where the audit found gaps (blast-radius approval, ADR cost and override rules, a go/no-go release gate, DSAR and lawful basis, incident comms cadence, delegation and estimate discipline). Routing is consistent across both layers — 57 routes, every matrix phrase also a frontmatter trigger — plus a new `agent_refs` validator check for stale persona links. See the [changelog](changelog.md) for details.
-
-> **New in v1.0 (2026-07-09):** All 53 skills upgraded to Gold Standard. 19,531 total lines, 12/12 sections compliance. See the [changelog](changelog.md) for details.
-
-## Quick Start
-
-```bash
-# Install the CLI
-pip install mmo          # or
-pipx install mmo         # (recommended) or
-uv tool install mmo      # or
-uvx mmo                  # run without installing
-
-# Initialize in your project
-cd /path/to/your/project
-uvx mmo init             # creates .agent/ with all 53 skills
-```
-
-Then in your AI assistant:
-
-```
-/mega-mind I need to add user authentication
-/mega-mind route "fix this production bug"
-/brainstorm How should I design the payment flow?
-/verify
-```
-
-[Read the full installation guide &rarr;](installation.md)
-
-## What's Inside
-
-### Orchestrator
-
-The `/mega-mind` command is your primary entry point. It analyzes requests, routes to the
-appropriate skill or agent, chains multi-step workflows, and tracks progress via `task.md`.
+53 Gold Standard skills, 11 agent personas and 9 executable workflows — covering the whole software lifecycle from planning and implementation through review, release and operations. Every skill conforms to the [Gold Standard SKILL.md v2.0](https://github.com/k1lgor/mega-mind-skills/blob/main/.agent/shared/GOLD-STANDARD-SKILL.md) specification: 12 required sections including Blocking Violations, Verification with quality gates, Performance &amp; Cost models and Anti-Patterns. The skill inventory table below is generated from `.agent/shared/skills-manifest.json` and `routing.json` by `scripts/render-skills.py`, so it cannot drift from the 53 skills themselves. The agent-persona and workflow tables are hand-written.
 
 <!-- BEGIN GENERATED: category-table -->
 <!-- Generated by scripts/render-skills.py — DO NOT EDIT BY HAND -->
@@ -59,6 +46,7 @@ appropriate skill or agent, chains multi-step workflows, and tracks progress via
 | Token Optimization | 4 | Token reduction and context management |
 | **Total** | **53** | |
 <!-- END GENERATED: category-table -->
+
 ### Agent Personas
 
 | Category              | Personas                                                                      |
@@ -68,7 +56,7 @@ appropriate skill or agent, chains multi-step workflows, and tracks progress via
 | Security & Compliance | `security-reviewer`, `data-privacy-officer`                                   |
 | Operations & Releases | `incident-commander`, `release-manager`                                       |
 
-### Workflow Chains
+### Workflows
 
 | Workflow            | Purpose                            |
 | ------------------- | ---------------------------------- |
@@ -82,9 +70,46 @@ appropriate skill or agent, chains multi-step workflows, and tracks progress via
 | incident-response   | Production incident lifecycle      |
 | release             | Versioning, rollout, monitoring    |
 
-[Full reference &rarr;](reference.md)
+[Full reference &rarr;](./reference.md)
+
+<p class="mm-kicker mm-kicker--page">03 · Quick start</p>
+
+## Quick start
+
+Install the CLI, initialize your project and you are done:
+
+```bash
+# Install the CLI
+pipx install mmo        # or: uv tool install mmo · pip install mmo · uvx mmo
+
+# Initialize in your project (creates .agent/ with all 53 skills)
+cd /path/to/your/project
+uvx mmo init
+```
+
+Then, in your AI assistant:
+
+```text
+/mega-mind I need to add user authentication
+/mega-mind route "fix this production bug"
+/brainstorm How should I design the payment flow?
+/verify
+```
+
+Install for a specific tool with `--claude`, `--copilot`, `--codex`, `--opencode`, `--pi` — or read the [full installation guide](./installation.md).
 
 ## Compatibility
 
-Any AI coding agent (Antigravity, Claude Code, Copilot, Cursor, OpenCode, Codex, pi, and all tools
-supporting the [Agent Skills open standard](https://agentskills.io)).
+Any AI coding agent — Antigravity, Claude Code, GitHub Copilot, Cursor, OpenCode, Codex, pi, and every tool supporting the [Agent Skills open standard](https://agentskills.io). Each platform flag writes its native layout and hook configuration; `mmo doctor` verifies the installed tree against the shipped manifest.
+
+<p class="mm-kicker mm-kicker--page">04 · Releases</p>
+
+## Release notes
+
+> **New in v1.2.0 (2026-12-18):** New VitePress site with a **live in-browser routing playground** — identical deterministic decisions to `mmo route` (1,054/1,054 differential prompts matched). Alongside it: all 11 workflow chains are signal-selectable, singular named-test requests route, `mmo init` creates nested target dirs, `mmo doctor` verifies the installed manifest against the packaged one, the validator enforces the Gold Standard trigger mix for all 53 skills, and the suite now has 103 tests. See the [changelog](changelog.md) for details.
+
+> **New in v1.1.0 (2026-11-11):** The routing layer is now **executable and tested**. A deterministic router (`mega_mind/router.py`) backs a new **`mmo route "<request>"`** command, applying the precedence the orchestrator only documented before — no model call. `tests/test_router.py` proves 78/78 curated phrases, 53/53 skills, 11/11 agents and the skill's own examples route to their documented target *and layer*. Writing the tests exposed four real defects (whole-chain requests unrouted, published examples matching nothing, a CLI crash on non-UTF-8 consoles, routes not kind-checked). See the [changelog](changelog.md) for details.
+
+> **New in v1.0.5 (2026-10-14):** All 11 agent personas were prompt-tested against their own documented rules and hardened where the audit found gaps (blast-radius approval, ADR cost and override rules, a go/no-go release gate, DSAR and lawful basis, incident comms cadence, delegation and estimate discipline). Routing is consistent across both layers — 57 routes, every skill route phrase also a frontmatter trigger — plus a new `agent_refs` validator check for stale persona links. See the [changelog](changelog.md) for details.
+
+> **New in v1.0 (2026-07-09):** All 53 skills upgraded to Gold Standard. 19,531 total lines, 12/12 sections compliance. See the [changelog](changelog.md) for details.

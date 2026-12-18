@@ -16,6 +16,9 @@ triggers:
   - "execute multi-plan"
   - "high-complexity implementation"
   - "multi-agent execution"
+  - "/multi-execute"
+  - "prototype"
+  - "collaboration"
 dependencies:
   - multi-plan: required
   - verification-loop: required
@@ -101,6 +104,25 @@ Phase 5: Completion Report
 | Regression | Full test suite passes, no regressions | Fix regressions before signaling completion |
 | Report | Completion report reflects actual changes | Write report before marking task done |
 
+## Performance & Cost
+
+### Model Selection
+
+| Phase | Recommended Model | Cost per run |
+|---|---|---|
+| Prototype generation (Technical) | Sonnet | $0.10-$0.30 |
+| Prototype generation (UX) | Sonnet | $0.10-$0.30 |
+| Primary refactoring | Opus | $0.30-$1.00 |
+| Per-step verification | Haiku | $0.01-$0.05 |
+| Parallel audit (Technical) | Sonnet | $0.10-$0.25 |
+| Parallel audit (UX) | Haiku | $0.01-$0.05 |
+
+### Token Budget
+
+- **Expected context usage:** 4-8KB per execution cycle
+- **When to context-optimize:** When plan has 10+ steps or spans 5+ files
+- **Use rtk** for all verification commands to minimize token consumption
+
 ## Examples
 
 ### Example 1: Full-Stack Feature Implementation
@@ -137,25 +159,6 @@ Phase 5: Completion Report
 - Never signal completion with CRITICAL audit findings still open because a known defect shipped means the audit phase was theatre, not a quality gate, and the entire multi-execute contract is violated.
 - Never expand scope mid-execution because unplanned changes interact with the approved architecture in ways the risk matrix did not consider, invalidating the plan's safety assumptions.
 
-## Performance & Cost
-
-### Model Selection
-
-| Phase | Recommended Model | Cost per run |
-|---|---|---|
-| Prototype generation (Technical) | Sonnet | $0.10-$0.30 |
-| Prototype generation (UX) | Sonnet | $0.10-$0.30 |
-| Primary refactoring | Opus | $0.30-$1.00 |
-| Per-step verification | Haiku | $0.01-$0.05 |
-| Parallel audit (Technical) | Sonnet | $0.10-$0.25 |
-| Parallel audit (UX) | Haiku | $0.01-$0.05 |
-
-### Token Budget
-
-- **Expected context usage:** 4-8KB per execution cycle
-- **When to context-optimize:** When plan has 10+ steps or spans 5+ files
-- **Use rtk** for all verification commands to minimize token consumption
-
 ## References
 
 ### Internal Dependencies
@@ -165,7 +168,7 @@ Phase 5: Completion Report
 - `finishing-a-development-branch` — Follows multi-execute in High-Complexity Chain
 
 ### External Standards
-- [Mega-Mind High-Complexity Chain](.agent/workflows/high-complexity-dev.md) — Full workflow definition
+- [Mega-Mind High-Complexity Chain](../../workflows/high-complexity-dev.md) — Full workflow definition
 
 ### Related Skills
 - `multi-plan` — Precedes multi-execute; produces the plan artifact

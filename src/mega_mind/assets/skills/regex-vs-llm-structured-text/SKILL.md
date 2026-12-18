@@ -16,6 +16,9 @@ triggers:
   - "extraction pipeline"
   - "regex extraction"
   - "LLM extraction"
+  - "/regex-vs-llm-structured-text"
+  - "regex"
+  - "parsing"
 dependencies:
   - cost-aware-llm-pipeline: recommended
   - verification-loop: optional

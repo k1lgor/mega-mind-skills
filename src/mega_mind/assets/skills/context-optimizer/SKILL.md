@@ -28,6 +28,7 @@ triggers:
   - "long session"
   - "switch task phase"
   - "context management"
+  - "/context-optimizer"
 dependencies:
   - rtk: recommended
   - iterative-retrieval: recommended
@@ -156,6 +157,25 @@ ctx_search(["authentication", "current task", "next steps"])
 | Compaction Recovery | Session state reconstructed from indexed memory after compact | Index session snapshot before compacting |
 | Doctor Check | ctx_doctor returns clean bill of health | Fix MCP configuration issues |
 
+## Performance & Cost
+
+### Model Selection
+
+| Task | Recommended Tool | Cost per use |
+|---|---|---|
+| Run test suite | ctx_execute(shell, intent=...) | ~50 tokens output |
+| Read large file | ctx_execute_file(path, ...) | ~100 tokens output |
+| Fetch documentation | ctx_fetch_and_index | ~200 tokens index |
+| Batch 3 commands | ctx_batch_execute | ~150 tokens total |
+| Search indexed memory | ctx_search | ~20 tokens |
+
+### Context Budget
+
+- **Expected context savings ratio:** 50-95% depending on task type
+- **Max context saved per session:** 50K-200K tokens (large test/build outputs)
+- **When to bypass:** Files under 200 lines where full content is needed; trivial commands with guaranteed short output
+- **Index storage:** SQLite-backed, grows at ~1-5MB per session (negligible vs token savings)
+
 ## Examples
 
 ### Example 1: Test Suite Output Management
@@ -189,25 +209,6 @@ ctx_search(["authentication", "current task", "next steps"])
 - Never call `webfetch()` on a URL that has already been fetched and indexed in the current session because the content is already searchable via `ctx_search`, and fetching it again doubles the token cost with zero information gain.
 - Never run three or more independent commands as separate `bash()` or `ctx_execute()` calls when `ctx_batch_execute()` bundles them in one round trip, because the token overhead of calling conventions multiplies with each command.
 - Never wait for context pressure to reach 90% before compacting because at 90% there is insufficient headroom to write the compaction summary itself, and the model may lose working memory mid-compaction.
-
-## Performance & Cost
-
-### Model Selection
-
-| Task | Recommended Tool | Cost per use |
-|---|---|---|
-| Run test suite | ctx_execute(shell, intent=...) | ~50 tokens output |
-| Read large file | ctx_execute_file(path, ...) | ~100 tokens output |
-| Fetch documentation | ctx_fetch_and_index | ~200 tokens index |
-| Batch 3 commands | ctx_batch_execute | ~150 tokens total |
-| Search indexed memory | ctx_search | ~20 tokens |
-
-### Context Budget
-
-- **Expected context savings ratio:** 50-95% depending on task type
-- **Max context saved per session:** 50K-200K tokens (large test/build outputs)
-- **When to bypass:** Files under 200 lines where full content is needed; trivial commands with guaranteed short output
-- **Index storage:** SQLite-backed, grows at ~1-5MB per session (negligible vs token savings)
 
 ## References
 

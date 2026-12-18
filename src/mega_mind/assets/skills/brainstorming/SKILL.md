@@ -18,6 +18,8 @@ triggers:
   - "explore options"
   - "weigh pros and cons"
   - "compare solutions"
+  - "ideate"
+  - "tradeoffs"
 dependencies:
   - search-first: required
   - writing-plans: recommended

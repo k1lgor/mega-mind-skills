@@ -379,4 +379,4 @@ I changed the system prompt for the code review agent. Run regression evals befo
 | Version | Date | Changes |
 |---|---|---|
 | 2.0.0 | 2026-07-09 | Full Gold Standard rewrite: added Blocking Violations (table), Step 0 Pre-Flight, Quality Gates with Fail Actions, Performance & Cost, Examples, References, Changelog. Preserved all EDD content, eval types, grader types, pass@k/pass^k metrics, CI/CD integration, coverage analysis, anti-patterns, and failure modes from v1. |
-| 1.0.0 | — | Initial version |
+| 1.0.0 | 2026-03-25 | Initial version |

@@ -16,6 +16,8 @@ triggers:
   - "red green refactor"
   - "test first"
   - "write tests"
+  - "tdd"
+  - "cycle"
 dependencies:
   - executing-plans: recommended
   - cost-aware-llm-pipeline: optional

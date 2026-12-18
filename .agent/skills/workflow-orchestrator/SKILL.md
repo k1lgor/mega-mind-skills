@@ -19,6 +19,7 @@ triggers:
   - "retry strategy"
   - "dead letter queue"
   - "orchestrate workflow"
+  - "/workflow-orchestrator"
 dependencies:
   - verification-loop: recommended
   - observability-specialist: recommended

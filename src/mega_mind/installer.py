@@ -54,19 +54,38 @@ def verify_install(target_dir: str, platform: str = "agent") -> list[str]:
     manifest_path = platform_root / "shared" / "skills-manifest.json"
     problems: list[str] = []
     if manifest_path.exists():
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        by_name = {s["name"]: s["sha256"] for s in manifest["skills"]}
-        installed = {
-            p.parent.name for p in skills_dir.glob("*/SKILL.md")
-        }
-        for name in sorted(by_name):
-            path = skills_dir / name / "SKILL.md"
-            if not path.exists():
-                problems.append(f"missing skill: {name}")
-            elif _norm_sha256(path) != by_name[name]:
-                problems.append(f"content mismatch: {name}")
-        for name in sorted(installed - set(by_name)):
-            problems.append(f"unexpected skill: {name}")
+        raw = manifest_path.read_bytes()
+        # The installed manifest cannot vouch for itself: compare it to the
+        # packaged copy shipped with this CLI version before trusting its hashes.
+        packaged_manifest = (
+            Path(__file__).resolve().parent / "assets" / "shared" / "skills-manifest.json"
+        )
+        if packaged_manifest.exists() and hashlib.sha256(
+            raw.replace(b"\r\n", b"\n")
+        ).hexdigest() != hashlib.sha256(
+            packaged_manifest.read_bytes().replace(b"\r\n", b"\n")
+        ).hexdigest():
+            problems.append(
+                f"manifest mismatch: {manifest_path} differs from the packaged "
+                "skills-manifest.json — reinstall with `mmo init --force`"
+            )
+        try:
+            manifest = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            problems.append(f"invalid skills-manifest.json: {exc}")
+        else:
+            by_name = {s["name"]: s["sha256"] for s in manifest["skills"]}
+            installed = {
+                p.parent.name for p in skills_dir.glob("*/SKILL.md")
+            }
+            for name in sorted(by_name):
+                path = skills_dir / name / "SKILL.md"
+                if not path.exists():
+                    problems.append(f"missing skill: {name}")
+                elif _norm_sha256(path) != by_name[name]:
+                    problems.append(f"content mismatch: {name}")
+            for name in sorted(installed - set(by_name)):
+                problems.append(f"unexpected skill: {name}")
     else:
         problems.append(
             f"no skills-manifest.json found under {manifest_path.parent} — "
@@ -153,6 +172,13 @@ def install_skills(
             )
         shutil.copytree(assets_src, agent_path, dirs_exist_ok=True)
         _verify_copied(assets_src, agent_path, ".agent")
+
+    if any_platform:
+        # Platform installs write root files (AGENTS.md / CLAUDE.md /
+        # copilot-instructions.md) straight into the target directory. Create the
+        # target first so a not-yet-existing (e.g. nested) TARGET_DIR works for
+        # every flavour — previously only --copilot created its parent.
+        target_path.mkdir(parents=True, exist_ok=True)
 
     if copilot:
         _install_github_copilot(assets_src, target_path, force)
