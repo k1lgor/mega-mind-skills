@@ -1,6 +1,6 @@
 # Installation
 
-## Step 1 — Install the CLI (v1.2.0)
+## Step 1 — Install the CLI (v1.2.1)
 
 ```bash
 # pip (standard)
@@ -107,7 +107,7 @@ uvx mmo init --copilot --claude --force
 
 ```bash
 mmo --version
-# Should output: mmo, version 1.2.0
+# Should output: mmo, version 1.2.1
 
 # Check hook dependency + installed-tree integrity
 mmo doctor

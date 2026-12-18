@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 > This page is a condensed copy. The root [`CHANGELOG.md`](https://github.com/k1lgor/mega-mind-skills/blob/main/CHANGELOG.md) is the source of truth for the full release history.
 
+## [1.2.1] — 2026-12-18
+
+### 🖥️ Docs fix: Workflow Chains rendering
+
+- **`render_workflow_chains` now emits a wrapped list** (`- **Chain** — \`step\` → \`step\` → …`) instead of a two-column table whose single nowrap code cell crushed the Chain column (one-character wrapping) and clipped the Steps column.
+- **`docs-site/reference.md`** gains a `## Workflow Chains` heading + one-line intro; generated region re-rendered, intro/README wording updated to "list", verified at 1440 px and 390 px with no horizontal overflow.
+
 ## [1.2.0] — 2026-12-18
 
 ### 🖥️ New VitePress site + live playground

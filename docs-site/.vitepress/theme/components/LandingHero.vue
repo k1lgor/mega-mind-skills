@@ -48,7 +48,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
       <div class="mm-hero__copy">
         <p class="mm-eyebrow">
           <span class="mm-dot" aria-hidden="true"></span>
-          v1.2.0 · Gold Standard SKILL.md v2.0
+          v1.2.1 · Gold Standard SKILL.md v2.0
         </p>
         <h1 id="mm-hero-title" class="mm-hero__title">
           Give your coding agent a <em>mega-mind</em>.

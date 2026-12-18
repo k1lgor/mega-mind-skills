@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.1] — 2026-12-18
+
+### 🖥️ Docs fix: Workflow Chains rendering in Reference
+
+- **`scripts/render-skills.py` (`render_workflow_chains`) now emits a wrapped list** — `- **Chain** — \`step\` → \`step\` → …` with each step as its own inline-code token — instead of a two-column table whose single nowrap code cell crushed the Chain column to one-character wrapping and clipped the Steps column.
+- `docs-site/reference.md` gains a **`## Workflow Chains`** heading and a one-line intro (also now in the on-page outline); its intro wording and the README reference pointer changed from "table" to "list". The generated region was re-rendered, the site rebuilt, and the page verified at 1440 px and 390 px with no horizontal overflow.
+
 ## [1.2.0] — 2026-12-18
 
 ### 🖥️ New VitePress site + live in-browser routing playground

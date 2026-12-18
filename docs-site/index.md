@@ -106,6 +106,8 @@ Any AI coding agent — Antigravity, Claude Code, GitHub Copilot, Cursor, OpenCo
 
 ## Release notes
 
+> **New in v1.2.1 (2026-12-18):** Reference page fix — **Workflow Chains** now render as a wrapped list under their own `## Workflow Chains` heading instead of a broken table whose nowrap code cells crushed the Chain column and clipped the Steps column. Docs/site-only.
+
 > **New in v1.2.0 (2026-12-18):** New VitePress site with a **live in-browser routing playground** — identical deterministic decisions to `mmo route` (1,054/1,054 differential prompts matched). Alongside it: all 11 workflow chains are signal-selectable, singular named-test requests route, `mmo init` creates nested target dirs, `mmo doctor` verifies the installed manifest against the packaged one, the validator enforces the Gold Standard trigger mix for all 53 skills, and the suite now has 103 tests. See the [changelog](changelog.md) for details.
 
 > **New in v1.1.0 (2026-11-11):** The routing layer is now **executable and tested**. A deterministic router (`mega_mind/router.py`) backs a new **`mmo route "<request>"`** command, applying the precedence the orchestrator only documented before — no model call. `tests/test_router.py` proves 78/78 curated phrases, 53/53 skills, 11/11 agents and the skill's own examples route to their documented target *and layer*. Writing the tests exposed four real defects (whole-chain requests unrouted, published examples matching nothing, a CLI crash on non-UTF-8 consoles, routes not kind-checked). See the [changelog](changelog.md) for details.

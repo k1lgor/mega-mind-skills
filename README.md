@@ -1,4 +1,4 @@
-# Mega-Mind Skills System v1.2.0
+# Mega-Mind Skills System v1.2.1
 
 <p align="center">
   <img src="./docs/assets/mega-mind-hero.jpg" alt="Mega-Mind Skills System — a glowing circuit brain orchestrating a ring of skill nodes" width="800">
@@ -14,7 +14,9 @@ This is a comprehensive skill-based workflow system that combines the discipline
 
 ## Overview
 
-Mega-Mind v1.2.0 brings together **53 Gold Standard skills**, **11 agent personas**, and **9 workflows** organized across the full software development lifecycle — from planning through production operations. All skills meet the **[Gold Standard SKILL.md v2.0](./.agent/shared/GOLD-STANDARD-SKILL.md)** specification, verified machine-checkable in CI.
+Mega-Mind v1.2.1 brings together **53 Gold Standard skills**, **11 agent personas**, and **9 workflows** organized across the full software development lifecycle — from planning through production operations. All skills meet the **[Gold Standard SKILL.md v2.0](./.agent/shared/GOLD-STANDARD-SKILL.md)** specification, verified machine-checkable in CI.
+
+> **New in v1.2.1 (2026-12-18):** Reference page fix — the generated **Workflow Chains** now render as a wrapped list with a proper `## Workflow Chains` heading instead of a two-column table whose nowrap code cells crushed the Chain column and clipped the Steps column. Docs/site-only; no runtime changes.
 
 > **New in v1.2.0 (2026-12-18):** A new **documentation site** built on VitePress with a live **in-browser routing playground** — identical deterministic decisions to `mmo route`, no model call. Alongside it: all **11 workflow chains** are now signal-selectable (added `Skill Evolution` and `High-Complexity Multi-Agent`), singular named-test requests route (`write a unit test` → `test-genius`), `mmo init` creates non-existent nested target directories, `mmo doctor` verifies the installed manifest against the packaged one, and the validator now enforces the Gold Standard trigger mix (≥1 slash, ≥2 natural-language, ≥2 keywords — all 53 skills compliant). The test suite grew from 54 to **103 tests**. See [CHANGELOG.md](./CHANGELOG.md).
 
@@ -26,11 +28,11 @@ Three distinct version numbers are in play — don't conflate them:
 
 | Dimension | Version | Where it lives |
 | --- | --- | --- |
-| **Package release** | **1.2.0** | `pyproject.toml` / `mmo --version` — the pip package |
+| **Package release** | **1.2.1** | `pyproject.toml` / `mmo --version` — the pip package |
 | **Gold Standard spec** | **2.0** | `.agent/shared/GOLD-STANDARD-SKILL.md` — the SKILL.md template |
 | **Skill versions** | **2.0.0 / 2.0.1 / 2.0.2**, plus `skill-stocktake` **2.1.0** and `mega-mind` **2.1.5** | each skill's frontmatter `version:` — must equal its latest `## Changelog` row (validator-enforced) |
 
-Skills are at **Gold Standard v2.0** and each skill's frontmatter version matches its own changelog (`2.0.0`/`2.0.1`/`2.0.2`, plus `skill-stocktake` `2.1.0` and `mega-mind` `2.1.5`); the `mmo` package that ships them is at **1.2.0**.
+Skills are at **Gold Standard v2.0** and each skill's frontmatter version matches its own changelog (`2.0.0`/`2.0.1`/`2.0.2`, plus `skill-stocktake` `2.1.0` and `mega-mind` `2.1.5`); the `mmo` package that ships them is at **1.2.1**.
 
 ### The Mega-Mind Orchestrator
 
@@ -417,7 +419,7 @@ deterministic answer — to dispatch automatically.
 
 ## Workflow Chains
 
-The eleven canonical chains defined in `.agent/shared/routing.json` (the executable prompts under `.agent/workflows/` are the nine [workflows](#executable-workflows-9) built around them). Run `mmo route "<request>"` to see which chain a request selects; the generated reference table is in the docs site.
+The eleven canonical chains defined in `.agent/shared/routing.json` (the executable prompts under `.agent/workflows/` are the nine [workflows](#executable-workflows-9) built around them). Run `mmo route "<request>"` to see which chain a request selects; the generated reference list is in the docs site.
 
 ### Feature Development (Z-Pattern)
 

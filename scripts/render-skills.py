@@ -117,10 +117,11 @@ def render_skills_listing(manifest: dict, _routing: dict) -> str:
 
 
 def render_workflow_chains(manifest: dict, routing: dict) -> str:
-    rows = ["| Chain | Steps |", "| --- | --- |"]
+    """Render chains as a wrapped list (a table's nowrap code cells break layout)."""
+    rows = []
     for chain in routing["chains"]:
-        steps = " → ".join(chain["steps"])
-        rows.append(f"| {chain['name']} | `{steps}` |")
+        steps = " → ".join(f"`{step}`" for step in chain["steps"])
+        rows.append(f"- **{chain['name']}** — {steps}")
     return "\n".join(rows)
 
 
